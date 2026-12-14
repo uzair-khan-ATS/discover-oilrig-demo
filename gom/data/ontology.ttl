@@ -1,0 +1,305 @@
+@prefix : <https://ascend.example/gom/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+: a owl:Ontology ;
+    rdfs:label "Offshore operations ontology" ;
+    owl:versionInfo "1.0" .
+
+:IncidentInvestigation a owl:Class ;
+    rdfs:label "Incident Investigation" ;
+    rdfs:comment "A BSEE investigation into an offshore incident." .
+
+:IncidentOfNoncompliance a owl:Class ;
+    rdfs:label "Incident of Noncompliance" ;
+    rdfs:comment "A BSEE-issued INC against a structure or company." .
+
+:MonthlyProduction a owl:Class ;
+    rdfs:label "Monthly Production" ;
+    rdfs:comment "Monthly oil/gas/water production and injection volumes for a well completion." .
+
+:PipelineSegment a owl:Class ;
+    rdfs:label "Pipeline Segment" ;
+    rdfs:comment "A pipeline segment connecting an origin and destination location." .
+
+:PlanSite a owl:Class ;
+    rdfs:label "Plan Site" ;
+    rdfs:comment "A site associated with an exploration/development plan." .
+
+:PlatformApplication a owl:Class ;
+    rdfs:label "Platform Application" ;
+    rdfs:comment "An application to install or modify a platform structure." .
+
+:PlatformStructure a owl:Class ;
+    rdfs:label "Platform Structure" ;
+    rdfs:comment "A fixed or floating offshore platform/structure in the Gulf of Mexico." .
+
+:StructureRemoval a owl:Class ;
+    rdfs:label "Structure Removal" ;
+    rdfs:comment "A record of decommissioning/removal of a platform structure." .
+
+:WellBorehole a owl:Class ;
+    rdfs:label "Well Borehole" ;
+    rdfs:comment "A drilled well/borehole with surface and bottom location data." .
+
+:apiWellNumber a owl:DatatypeProperty ;
+    rdfs:label "API well number" ;
+    rdfs:domain :Monthlyproduction,
+        :Wellborehole ;
+    rdfs:range xsd:string .
+
+:appliesToStructure a owl:ObjectProperty ;
+    rdfs:label "applies to structure" ;
+    rdfs:domain :Platformapplication ;
+    rdfs:range :Platformstructure .
+
+:areaCode a owl:DatatypeProperty ;
+    rdfs:label "area code" ;
+    rdfs:domain :Monthlyproduction,
+        :Plansite,
+        :Platformapplication,
+        :Platformstructure,
+        :Structureremoval ;
+    rdfs:range xsd:string .
+
+:blockNumber a owl:DatatypeProperty ;
+    rdfs:label "block number" ;
+    rdfs:domain :Plansite,
+        :Platformapplication,
+        :Platformstructure,
+        :Structureremoval ;
+    rdfs:range xsd:string .
+
+:causeDescription a owl:DatatypeProperty ;
+    rdfs:label "cause description" ;
+    rdfs:domain :Cause ;
+    rdfs:range xsd:string .
+
+:companyName a owl:DatatypeProperty ;
+    rdfs:label "company name" ;
+    rdfs:domain :Company ;
+    rdfs:range xsd:string .
+
+:complexIdNumber a owl:DatatypeProperty ;
+    rdfs:label "complex id number" ;
+    rdfs:domain :Platformstructure ;
+    rdfs:range xsd:string .
+
+:definesObligation a owl:ObjectProperty ;
+    rdfs:label "defines obligation" ;
+    rdfs:domain :Regulation ;
+    rdfs:range :Obligation .
+
+:equipmentName a owl:DatatypeProperty ;
+    rdfs:label "equipment name" ;
+    rdfs:domain :Equipment ;
+    rdfs:range xsd:string .
+
+:hasCause a owl:ObjectProperty ;
+    rdfs:label "has cause" ;
+    rdfs:domain :Incidentinvestigation ;
+    rdfs:range :Cause .
+
+:hasLease a owl:ObjectProperty ;
+    rdfs:label "has lease" ;
+    rdfs:domain :Monthlyproduction,
+        :Pipelinesegment,
+        :Plansite,
+        :Platformstructure,
+        :Structureremoval,
+        :Wellborehole ;
+    rdfs:range :Lease .
+
+:incIssueDate a owl:DatatypeProperty ;
+    rdfs:label "INC issue date" ;
+    rdfs:domain :Incidentofnoncompliance ;
+    rdfs:range xsd:date .
+
+:incNumber a owl:DatatypeProperty ;
+    rdfs:label "INC number" ;
+    rdfs:domain :Incidentofnoncompliance ;
+    rdfs:range xsd:string .
+
+:incidentDate a owl:DatatypeProperty ;
+    rdfs:label "incident date" ;
+    rdfs:domain :Incidentinvestigation ;
+    rdfs:range xsd:date .
+
+:incidentDescription a owl:DatatypeProperty ;
+    rdfs:label "incident description" ;
+    rdfs:domain :Incidentinvestigation ;
+    rdfs:range xsd:string .
+
+:incidentDesignation a owl:DatatypeProperty ;
+    rdfs:label "incident designation" ;
+    rdfs:domain :Incidentinvestigation ;
+    rdfs:range xsd:string .
+
+:inspectionEndDate a owl:DatatypeProperty ;
+    rdfs:label "inspection end date" ;
+    rdfs:domain :Inspection ;
+    rdfs:range xsd:date .
+
+:inspectsStructure a owl:ObjectProperty ;
+    rdfs:label "inspects structure" ;
+    rdfs:domain :Inspection ;
+    rdfs:range :Platformstructure .
+
+:installDate a owl:DatatypeProperty ;
+    rdfs:label "install date" ;
+    rdfs:domain :Platformstructure ;
+    rdfs:range xsd:date .
+
+:involvesEquipment a owl:ObjectProperty ;
+    rdfs:label "involves equipment" ;
+    rdfs:domain :Incidentinvestigation ;
+    rdfs:range :Equipment .
+
+:leaseNumber a owl:DatatypeProperty ;
+    rdfs:label "lease number" ;
+    rdfs:domain :Lease ;
+    rdfs:range xsd:string .
+
+:leaseStatusCode a owl:DatatypeProperty ;
+    rdfs:label "lease status code" ;
+    rdfs:domain :Lease ;
+    rdfs:range xsd:string .
+
+:locatedOnStructure a owl:ObjectProperty ;
+    rdfs:label "located on structure" ;
+    rdfs:domain :Incidentofnoncompliance,
+        :Structureremoval ;
+    rdfs:range :Platformstructure .
+
+:mmsCompanyNumber a owl:DatatypeProperty ;
+    rdfs:label "MMS company number" ;
+    rdfs:domain :Company ;
+    rdfs:range xsd:string .
+
+:monthlyGasVolume a owl:DatatypeProperty ;
+    rdfs:label "monthly gas volume" ;
+    rdfs:domain :Monthlyproduction ;
+    rdfs:range xsd:double .
+
+:monthlyOilVolume a owl:DatatypeProperty ;
+    rdfs:label "monthly oil volume" ;
+    rdfs:domain :Monthlyproduction ;
+    rdfs:range xsd:double .
+
+:obligationDescription a owl:DatatypeProperty ;
+    rdfs:label "obligation description" ;
+    rdfs:domain :Obligation ;
+    rdfs:range xsd:string .
+
+:occursAtStructure a owl:ObjectProperty ;
+    rdfs:label "occurs at structure" ;
+    rdfs:domain :Incidentinvestigation ;
+    rdfs:range :Platformstructure .
+
+:operatedByCompany a owl:ObjectProperty ;
+    rdfs:label "operated by company" ;
+    rdfs:domain :Incidentofnoncompliance,
+        :Inspection,
+        :Monthlyproduction,
+        :Pipelinesegment,
+        :Platformapplication,
+        :Platformstructure,
+        :Structureremoval,
+        :Wellborehole ;
+    rdfs:range :Company .
+
+:originatesAtStructure a owl:ObjectProperty ;
+    rdfs:label "originates at structure" ;
+    rdfs:domain :Pipelinesegment ;
+    rdfs:range :Platformstructure .
+
+:producesFromWell a owl:ObjectProperty ;
+    rdfs:label "produces from well" ;
+    rdfs:domain :Monthlyproduction ;
+    rdfs:range :Wellborehole .
+
+:productionDate a owl:DatatypeProperty ;
+    rdfs:label "production date" ;
+    rdfs:domain :Monthlyproduction ;
+    rdfs:range xsd:date .
+
+:regulationCitation a owl:DatatypeProperty ;
+    rdfs:label "regulation citation" ;
+    rdfs:domain :Regulation ;
+    rdfs:range xsd:string .
+
+:relatedToIncidentOfNoncompliance a owl:ObjectProperty ;
+    rdfs:label "related to INC" ;
+    rdfs:domain :Obligation ;
+    rdfs:range :Incidentofnoncompliance .
+
+:removalDate a owl:DatatypeProperty ;
+    rdfs:label "removal date" ;
+    rdfs:domain :Platformstructure,
+        :Structureremoval ;
+    rdfs:range xsd:date .
+
+:segmentLength a owl:DatatypeProperty ;
+    rdfs:label "segment length" ;
+    rdfs:domain :Pipelinesegment ;
+    rdfs:range xsd:double .
+
+:segmentNumber a owl:DatatypeProperty ;
+    rdfs:label "segment number" ;
+    rdfs:domain :Pipelinesegment ;
+    rdfs:range xsd:string .
+
+:structureName a owl:DatatypeProperty ;
+    rdfs:label "structure name" ;
+    rdfs:domain :Platformstructure ;
+    rdfs:range xsd:string .
+
+:terminatesAtStructure a owl:ObjectProperty ;
+    rdfs:label "terminates at structure" ;
+    rdfs:domain :Pipelinesegment ;
+    rdfs:range :Platformstructure .
+
+:waterDepth a owl:DatatypeProperty ;
+    rdfs:label "water depth" ;
+    rdfs:domain :Pipelinesegment,
+        :Plansite,
+        :Platformapplication,
+        :Platformstructure,
+        :Structureremoval,
+        :Wellborehole ;
+    rdfs:range xsd:double .
+
+:wellSpudDate a owl:DatatypeProperty ;
+    rdfs:label "well spud date" ;
+    rdfs:domain :Wellborehole ;
+    rdfs:range xsd:date .
+
+:Cause a owl:Class ;
+    rdfs:label "Cause" ;
+    rdfs:comment "A contributing or root cause identified in an incident investigation." .
+
+:Equipment a owl:Class ;
+    rdfs:label "Equipment" ;
+    rdfs:comment "Equipment or component involved in an incident." .
+
+:Regulation a owl:Class ;
+    rdfs:label "Regulation" ;
+    rdfs:comment "A CFR regulatory subpart governing OCS operations." .
+
+:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:comment "An operator/business associate company." .
+
+:Inspection a owl:Class ;
+    rdfs:label "Inspection" ;
+    rdfs:comment "A BSEE inspection event associated with a structure/company." .
+
+:Lease a owl:Class ;
+    rdfs:label "Lease" ;
+    rdfs:comment "An OCS lease identified by lease number and status." .
+
+:Obligation a owl:Class ;
+    rdfs:label "Obligation" ;
+    rdfs:comment "A specific compliance obligation defined under a regulation." .
+

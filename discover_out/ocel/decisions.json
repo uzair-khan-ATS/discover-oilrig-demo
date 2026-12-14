@@ -1,0 +1,1276 @@
+{
+  "dates": {
+    "found": [
+      {
+        "table": "incident_of_noncompliance",
+        "column": "inc_issue_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "insp_date": {
+            "later": 0.611,
+            "same": 0.376,
+            "earlier": 0.013,
+            "median_gap_days": 2.0,
+            "rows": 1942
+          }
+        }
+      },
+      {
+        "table": "incident_of_noncompliance",
+        "column": "insp_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.022,
+        "compared_with_other_dates": {
+          "inc_issue_date": {
+            "later": 0.013,
+            "same": 0.376,
+            "earlier": 0.611,
+            "median_gap_days": -2.0,
+            "rows": 1942
+          }
+        }
+      },
+      {
+        "table": "inspection",
+        "column": "insp_end_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.001
+      },
+      {
+        "table": "monthly_production",
+        "column": "production_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "first_production_date": {
+            "later": 0.998,
+            "same": 0.0,
+            "earlier": 0.002,
+            "median_gap_days": 5886.0,
+            "rows": 1290
+          }
+        }
+      },
+      {
+        "table": "monthly_production",
+        "column": "first_production_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.31,
+        "compared_with_other_dates": {
+          "production_date": {
+            "later": 0.002,
+            "same": 0.0,
+            "earlier": 0.998,
+            "median_gap_days": -5876.0,
+            "rows": 1290
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "aban_aprv_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.444,
+        "compared_with_other_dates": {
+          "aban_date": {
+            "later": 0.056,
+            "same": 0.011,
+            "earlier": 0.933,
+            "median_gap_days": -106.0,
+            "rows": 267
+          },
+          "approved_date": {
+            "later": 0.989,
+            "same": 0.011,
+            "earlier": 0.0,
+            "median_gap_days": 5789.0,
+            "rows": 275
+          },
+          "ppl_const_date": {
+            "later": 0.983,
+            "same": 0.0,
+            "earlier": 0.017,
+            "median_gap_days": 2905.0,
+            "rows": 60
+          },
+          "last_rev_date": {
+            "later": 0.0,
+            "same": 0.017,
+            "earlier": 0.983,
+            "median_gap_days": -3832.0,
+            "rows": 289
+          },
+          "init_hs_dt": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 6585.0,
+            "rows": 245
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "aban_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.481,
+        "compared_with_other_dates": {
+          "aban_aprv_dt": {
+            "later": 0.933,
+            "same": 0.011,
+            "earlier": 0.056,
+            "median_gap_days": 106.0,
+            "rows": 267
+          },
+          "approved_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 5629.0,
+            "rows": 259
+          },
+          "ppl_const_date": {
+            "later": 0.983,
+            "same": 0.017,
+            "earlier": 0.0,
+            "median_gap_days": 3255.0,
+            "rows": 58
+          },
+          "last_rev_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -3827.0,
+            "rows": 270
+          },
+          "init_hs_dt": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 6722.0,
+            "rows": 232
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "approved_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.054,
+        "compared_with_other_dates": {
+          "aban_aprv_dt": {
+            "later": 0.0,
+            "same": 0.011,
+            "earlier": 0.989,
+            "median_gap_days": -5789.0,
+            "rows": 275
+          },
+          "aban_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -5629.0,
+            "rows": 259
+          },
+          "ppl_const_date": {
+            "later": 0.062,
+            "same": 0.0,
+            "earlier": 0.938,
+            "median_gap_days": -3746.0,
+            "rows": 97
+          },
+          "last_rev_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -10189.0,
+            "rows": 460
+          },
+          "init_hs_dt": {
+            "later": 0.097,
+            "same": 0.005,
+            "earlier": 0.898,
+            "median_gap_days": -57.0,
+            "rows": 421
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "ppl_const_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.802,
+        "compared_with_other_dates": {
+          "aban_aprv_dt": {
+            "later": 0.017,
+            "same": 0.0,
+            "earlier": 0.983,
+            "median_gap_days": -2899.0,
+            "rows": 60
+          },
+          "aban_date": {
+            "later": 0.0,
+            "same": 0.017,
+            "earlier": 0.983,
+            "median_gap_days": -3150.0,
+            "rows": 58
+          },
+          "approved_date": {
+            "later": 0.938,
+            "same": 0.0,
+            "earlier": 0.062,
+            "median_gap_days": 3746.0,
+            "rows": 97
+          },
+          "last_rev_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -5749.0,
+            "rows": 93
+          },
+          "init_hs_dt": {
+            "later": 0.989,
+            "same": 0.0,
+            "earlier": 0.011,
+            "median_gap_days": 3901.0,
+            "rows": 95
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "last_rev_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.062,
+        "compared_with_other_dates": {
+          "aban_aprv_dt": {
+            "later": 0.983,
+            "same": 0.017,
+            "earlier": 0.0,
+            "median_gap_days": 3832.0,
+            "rows": 289
+          },
+          "aban_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 3827.0,
+            "rows": 270
+          },
+          "approved_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 10202.0,
+            "rows": 460
+          },
+          "ppl_const_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 5749.0,
+            "rows": 93
+          },
+          "init_hs_dt": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 10512.0,
+            "rows": 404
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "init_hs_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.173,
+        "compared_with_other_dates": {
+          "aban_aprv_dt": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -6585.0,
+            "rows": 245
+          },
+          "aban_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -6629.0,
+            "rows": 232
+          },
+          "approved_date": {
+            "later": 0.898,
+            "same": 0.005,
+            "earlier": 0.097,
+            "median_gap_days": 57.0,
+            "rows": 421
+          },
+          "ppl_const_date": {
+            "later": 0.011,
+            "same": 0.0,
+            "earlier": 0.989,
+            "median_gap_days": -3901.0,
+            "rows": 95
+          },
+          "last_rev_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -10510.0,
+            "rows": 404
+          }
+        }
+      },
+      {
+        "table": "pipeline_segment",
+        "column": "prpsl_con_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 1.0
+      },
+      {
+        "table": "plan_site",
+        "column": "site_cancel_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.723,
+        "compared_with_other_dates": {
+          "plan_fnl_actn_dt": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 2967.0,
+            "rows": 552
+          },
+          "plan_sub_recv_dt": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 2968.0,
+            "rows": 552
+          }
+        }
+      },
+      {
+        "table": "plan_site",
+        "column": "plan_fnl_actn_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.008,
+        "compared_with_other_dates": {
+          "site_cancel_dt": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -2967.0,
+            "rows": 552
+          },
+          "plan_sub_recv_dt": {
+            "later": 0.993,
+            "same": 0.007,
+            "earlier": 0.0,
+            "median_gap_days": 57.0,
+            "rows": 1979
+          }
+        }
+      },
+      {
+        "table": "plan_site",
+        "column": "plan_sub_recv_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "site_cancel_dt": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -2968.0,
+            "rows": 552
+          },
+          "plan_fnl_actn_dt": {
+            "later": 0.0,
+            "same": 0.007,
+            "earlier": 0.993,
+            "median_gap_days": -57.0,
+            "rows": 1979
+          }
+        }
+      },
+      {
+        "table": "platform_application",
+        "column": "application_received_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "platform_expiration_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -365.0,
+            "rows": 3
+          },
+          "platform_approved_date": {
+            "later": 0.0,
+            "same": 0.059,
+            "earlier": 0.941,
+            "median_gap_days": -22.0,
+            "rows": 51
+          }
+        }
+      },
+      {
+        "table": "platform_application",
+        "column": "platform_expiration_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.95,
+        "compared_with_other_dates": {
+          "application_received_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 365.0,
+            "rows": 3
+          },
+          "platform_approved_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 361.0,
+            "rows": 2
+          }
+        }
+      },
+      {
+        "table": "platform_application",
+        "column": "platform_approved_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.15,
+        "compared_with_other_dates": {
+          "application_received_date": {
+            "later": 0.941,
+            "same": 0.059,
+            "earlier": 0.0,
+            "median_gap_days": 22.0,
+            "rows": 51
+          },
+          "platform_expiration_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -360.0,
+            "rows": 2
+          }
+        }
+      },
+      {
+        "table": "platform_structure",
+        "column": "install_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "removal_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -8450.0,
+            "rows": 171
+          },
+          "ste_clrnce_date": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -8530.0,
+            "rows": 169
+          }
+        }
+      },
+      {
+        "table": "platform_structure",
+        "column": "removal_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.412,
+        "compared_with_other_dates": {
+          "install_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 8450.0,
+            "rows": 171
+          },
+          "ste_clrnce_date": {
+            "later": 0.0,
+            "same": 0.065,
+            "earlier": 0.935,
+            "median_gap_days": -79.0,
+            "rows": 169
+          }
+        }
+      },
+      {
+        "table": "platform_structure",
+        "column": "ste_clrnce_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.419,
+        "compared_with_other_dates": {
+          "install_date": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 8530.0,
+            "rows": 169
+          },
+          "removal_date": {
+            "later": 0.935,
+            "same": 0.065,
+            "earlier": 0.0,
+            "median_gap_days": 79.0,
+            "rows": 169
+          }
+        }
+      },
+      {
+        "table": "structure_removal",
+        "column": "received_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "final_action_date": {
+            "later": 0.0,
+            "same": 0.015,
+            "earlier": 0.985,
+            "median_gap_days": -86.0,
+            "rows": 195
+          },
+          "removal_date": {
+            "later": 0.005,
+            "same": 0.011,
+            "earlier": 0.984,
+            "median_gap_days": -374.0,
+            "rows": 188
+          },
+          "site_clearance_date": {
+            "later": 0.0,
+            "same": 0.011,
+            "earlier": 0.989,
+            "median_gap_days": -538.0,
+            "rows": 187
+          }
+        }
+      },
+      {
+        "table": "structure_removal",
+        "column": "final_action_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.062,
+        "compared_with_other_dates": {
+          "received_date": {
+            "later": 0.985,
+            "same": 0.015,
+            "earlier": 0.0,
+            "median_gap_days": 86.0,
+            "rows": 195
+          },
+          "removal_date": {
+            "later": 0.006,
+            "same": 0.011,
+            "earlier": 0.983,
+            "median_gap_days": -242.0,
+            "rows": 181
+          },
+          "site_clearance_date": {
+            "later": 0.0,
+            "same": 0.011,
+            "earlier": 0.989,
+            "median_gap_days": -342.0,
+            "rows": 180
+          }
+        }
+      },
+      {
+        "table": "structure_removal",
+        "column": "removal_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.096,
+        "compared_with_other_dates": {
+          "received_date": {
+            "later": 0.984,
+            "same": 0.011,
+            "earlier": 0.005,
+            "median_gap_days": 380.0,
+            "rows": 188
+          },
+          "final_action_date": {
+            "later": 0.983,
+            "same": 0.011,
+            "earlier": 0.006,
+            "median_gap_days": 242.0,
+            "rows": 181
+          },
+          "site_clearance_date": {
+            "later": 0.0,
+            "same": 0.053,
+            "earlier": 0.947,
+            "median_gap_days": -80.0,
+            "rows": 187
+          }
+        }
+      },
+      {
+        "table": "structure_removal",
+        "column": "site_clearance_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.101,
+        "compared_with_other_dates": {
+          "received_date": {
+            "later": 0.989,
+            "same": 0.011,
+            "earlier": 0.0,
+            "median_gap_days": 538.0,
+            "rows": 187
+          },
+          "final_action_date": {
+            "later": 0.989,
+            "same": 0.011,
+            "earlier": 0.0,
+            "median_gap_days": 342.0,
+            "rows": 180
+          },
+          "removal_date": {
+            "later": 0.947,
+            "same": 0.053,
+            "earlier": 0.0,
+            "median_gap_days": 80.0,
+            "rows": 187
+          }
+        }
+      },
+      {
+        "table": "well_borehole",
+        "column": "well_spud_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.01,
+        "compared_with_other_dates": {
+          "total_depth_date": {
+            "later": 0.0,
+            "same": 0.006,
+            "earlier": 0.994,
+            "median_gap_days": -18.0,
+            "rows": 1981
+          },
+          "borehole_stat_dt": {
+            "later": 0.001,
+            "same": 0.001,
+            "earlier": 0.999,
+            "median_gap_days": -2202.0,
+            "rows": 1979
+          }
+        }
+      },
+      {
+        "table": "well_borehole",
+        "column": "total_depth_date",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.01,
+        "compared_with_other_dates": {
+          "well_spud_date": {
+            "later": 0.994,
+            "same": 0.006,
+            "earlier": 0.0,
+            "median_gap_days": 18.0,
+            "rows": 1981
+          },
+          "borehole_stat_dt": {
+            "later": 0.002,
+            "same": 0.039,
+            "earlier": 0.959,
+            "median_gap_days": -2190.0,
+            "rows": 1979
+          }
+        }
+      },
+      {
+        "table": "well_borehole",
+        "column": "borehole_stat_dt",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.004,
+        "compared_with_other_dates": {
+          "well_spud_date": {
+            "later": 0.999,
+            "same": 0.001,
+            "earlier": 0.001,
+            "median_gap_days": 2202.0,
+            "rows": 1979
+          },
+          "total_depth_date": {
+            "later": 0.959,
+            "same": 0.039,
+            "earlier": 0.002,
+            "median_gap_days": 2190.0,
+            "rows": 1979
+          }
+        }
+      }
+    ],
+    "candidates": [],
+    "chosen": {},
+    "include": [],
+    "planned": [],
+    "exclude": [
+      "monthly_production.first_production_date",
+      "pipeline_segment.last_rev_date",
+      "pipeline_segment.prpsl_con_dt",
+      "platform_application.platform_expiration_date",
+      "well_borehole.borehole_stat_dt"
+    ],
+    "confirmed": [
+      "incident_of_noncompliance.inc_issue_date",
+      "incident_of_noncompliance.insp_date",
+      "inspection.insp_end_date",
+      "monthly_production.production_date",
+      "pipeline_segment.aban_aprv_dt",
+      "pipeline_segment.aban_date",
+      "pipeline_segment.approved_date",
+      "pipeline_segment.ppl_const_date",
+      "pipeline_segment.init_hs_dt",
+      "plan_site.site_cancel_dt",
+      "plan_site.plan_fnl_actn_dt",
+      "plan_site.plan_sub_recv_dt",
+      "platform_application.application_received_date",
+      "platform_application.platform_approved_date",
+      "platform_structure.install_date",
+      "platform_structure.removal_date",
+      "platform_structure.ste_clrnce_date",
+      "structure_removal.received_date",
+      "structure_removal.final_action_date",
+      "structure_removal.removal_date",
+      "structure_removal.site_clearance_date",
+      "well_borehole.well_spud_date",
+      "well_borehole.total_depth_date"
+    ],
+    "reasons": {
+      "incident_of_noncompliance.inc_issue_date": "Status is correctly an event: the date an incident was formally issued, confirmed by facts.",
+      "incident_of_noncompliance.insp_date": "Inspection date, occurs near issue date (median gap 2 days), consistent with an event step.",
+      "inspection.insp_end_date": "No conflicting evidence; end of inspection activity is a real step completion, kept as event per rule (only one date column in table).",
+      "monthly_production.production_date": "Represents the month/period of production reporting, a recurring event per row.",
+      "monthly_production.first_production_date": "Describes an attribute of the well/asset (the first production date) rather than a step of this row; it is always far earlier (median gap 5886 days) and constant per entity, consistent with a descriptive attribute not a per-row event.",
+      "pipeline_segment.aban_aprv_dt": "Approval of abandonment step, consistently ordered before aban_date and after construction-related dates, consistent with a real event.",
+      "pipeline_segment.aban_date": "Actual abandonment event, always later than approval and construction dates, consistent with a real event timeline.",
+      "pipeline_segment.approved_date": "Approval event, consistently earlier than abandonment-related and last_rev dates, consistent with a step in the pipeline lifecycle.",
+      "pipeline_segment.ppl_const_date": "Construction date, earlier than abandonment/approval dates in a consistent sequence, representing a real construction step.",
+      "pipeline_segment.last_rev_date": "Always later than every other date in the table by large consistent gaps (thousands of days), with same ordering relative to all others; behaves like a system last-modified/last-revised timestamp rather than a business step.",
+      "pipeline_segment.init_hs_dt": "Initial high-stress/handling event, earlier than most other dates except approved_date variance, consistent with an initiating business step.",
+      "pipeline_segment.prpsl_con_dt": "100% null; a proposed construction date with no populated values cannot represent a real event; treat as not an event since it cannot be read as stated.",
+      "plan_site.site_cancel_dt": "Cancellation event, always later than other plan dates, consistent with a terminal business step.",
+      "plan_site.plan_fnl_actn_dt": "Final action event, consistently after submission receipt, consistent with a real step.",
+      "plan_site.plan_sub_recv_dt": "Submission received event, earliest in sequence, consistent with intake step.",
+      "platform_application.application_received_date": "Application received event, earliest in sequence relative to approval and expiration dates.",
+      "platform_application.platform_expiration_date": "Always later than received and approved dates by a fixed ~365 day gap, indicating a computed/planned expiration rather than a step that happened; set in advance as a validity end.",
+      "platform_application.platform_approved_date": "Approval event, occurs after received date and before expiration, consistent with a real business step.",
+      "platform_structure.install_date": "Installation event, earliest in sequence relative to removal and clearance dates.",
+      "platform_structure.removal_date": "Removal event, after install and generally before site clearance, consistent with a real step.",
+      "platform_structure.ste_clrnce_date": "Site clearance event, latest in sequence, representing completion of removal process as a distinct step.",
+      "structure_removal.received_date": "Received event, earliest in sequence relative to final action, removal, and clearance dates.",
+      "structure_removal.final_action_date": "Final action event, consistently after received date and before removal/clearance.",
+      "structure_removal.removal_date": "Removal event, consistent step after final action and before site clearance.",
+      "structure_removal.site_clearance_date": "Site clearance event, latest in the sequence, consistent with completion step.",
+      "well_borehole.well_spud_date": "Spud date, earliest in sequence relative to total depth and borehole status dates.",
+      "well_borehole.total_depth_date": "Total depth reached event, after spud date and before borehole status.",
+      "well_borehole.borehole_stat_dt": "Always later than both spud and total depth dates by large consistent gaps (thousands of days), suggesting a status/last-update timestamp rather than a discrete business step; however since it's the last event date in the table and other dates were not set aside as system/validity/constant, kept as event is not required here but reconsidered: gap pattern mirrors last_rev_date pattern seen elsewhere as a system update field."
+    },
+    "ignored": [],
+    "error": null,
+    "called": true
+  },
+  "links": {
+    "found": 7,
+    "candidates": 19,
+    "kept": [
+      {
+        "child_table": "monthly_production",
+        "child_column": "api_well_number",
+        "parent_table": "well_borehole",
+        "parent_column": "api_well_number",
+        "reason": "Name match, high coverage, identifies the well a production record belongs to - a true business object reference."
+      },
+      {
+        "child_table": "monthly_production",
+        "child_column": "lease_number",
+        "parent_table": "lease",
+        "parent_column": "lease_number",
+        "reason": "Name match, high coverage, lease is a legitimate business object identified by this code."
+      },
+      {
+        "child_table": "plan_site",
+        "child_column": "surf_lease_num",
+        "parent_table": "lease",
+        "parent_column": "lease_number",
+        "reason": "Name match (surface lease number), full coverage, identifies the lease associated with the surface location."
+      },
+      {
+        "child_table": "platform_structure",
+        "child_column": "lease_number",
+        "parent_table": "lease",
+        "parent_column": "lease_number",
+        "reason": "Name match, high coverage, identifies the lease a platform structure is on."
+      },
+      {
+        "child_table": "structure_removal",
+        "child_column": "lease_number",
+        "parent_table": "lease",
+        "parent_column": "lease_number",
+        "reason": "Name match, high coverage, identifies the lease related to the removal event."
+      },
+      {
+        "child_table": "well_borehole",
+        "child_column": "botm_lease_number",
+        "parent_table": "lease",
+        "parent_column": "lease_number",
+        "reason": "Name match, full coverage, identifies lease at bottom hole location."
+      },
+      {
+        "child_table": "well_borehole",
+        "child_column": "surf_lease_number",
+        "parent_table": "lease",
+        "parent_column": "lease_number",
+        "reason": "Name match, high coverage, identifies lease at surface location."
+      }
+    ],
+    "rejected": [],
+    "added": [],
+    "declined": [
+      {
+        "child_table": "incident_of_noncompliance",
+        "child_column": "mms_company_num",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "mms_company_num is a company code, not a reference to inc_record_id; coincidental containment via transform with multiple candidate parents (many_parents) and no name resemblance."
+      },
+      {
+        "child_table": "incident_of_noncompliance",
+        "child_column": "structure_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "structure_number is a structure identifier/code, not related to inc_record_id; matches multiple unrelated parents purely by coincidence of small key space."
+      },
+      {
+        "child_table": "monthly_production",
+        "child_column": "well_status_code",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "well_status_code is a status code (small_int-like categorical), not an identifier of incidents/inspections/plan sites; matches many parents coincidentally."
+      },
+      {
+        "child_table": "pipeline_segment",
+        "child_column": "dest_blk_num",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number is a geographic block code, not an incident/inspection/plan_site identifier; coincidental overlap due to shared numeric ranges."
+      },
+      {
+        "child_table": "pipeline_segment",
+        "child_column": "orig_blk_num",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number code, not a reference to incident/inspection/plan_site; coincidental numeric overlap."
+      },
+      {
+        "child_table": "pipeline_segment",
+        "child_column": "row_permittee_code",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Permittee code is a categorical code, not an identifier referencing incidents or inspections; coincidental small-range overlap."
+      },
+      {
+        "child_table": "plan_site",
+        "child_column": "botm_block_num",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number is a geographic code, not an incident/inspection/plan_site key; coincidental overlap."
+      },
+      {
+        "child_table": "plan_site",
+        "child_column": "surf_block_num",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number code, not a reference to incident/inspection records; coincidental overlap."
+      },
+      {
+        "child_table": "platform_application",
+        "child_column": "block_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number is a geographic code, not an identifier of incidents/inspections/plan_sites; coincidental overlap."
+      },
+      {
+        "child_table": "platform_application",
+        "child_column": "platform_application_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "This is the platform application's own identifying number, not a reference to incident/inspection/plan_site; coincidental numeric overlap."
+      },
+      {
+        "child_table": "platform_structure",
+        "child_column": "block_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number is a geographic code, not a reference to incidents/inspections/plan_sites; coincidental overlap."
+      },
+      {
+        "child_table": "platform_structure",
+        "child_column": "district_code",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "District code is a small categorical code, not a reference to incidents/inspections/plan_sites; coincidental small-int overlap."
+      },
+      {
+        "child_table": "platform_structure",
+        "child_column": "proj_code",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Project code is a categorical code, not a reference to incidents/inspections/plan_sites; coincidental small-int overlap."
+      },
+      {
+        "child_table": "platform_structure",
+        "child_column": "structure_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Structure number is the structure's own identifier, not a reference to incidents/inspections/plan_sites; coincidental small-int overlap."
+      },
+      {
+        "child_table": "structure_removal",
+        "child_column": "block_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number is a geographic code, not a reference to incidents/inspections/plan_sites; coincidental overlap."
+      },
+      {
+        "child_table": "structure_removal",
+        "child_column": "district_code",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "District code is a small categorical code, not a reference to incidents/inspections/plan_sites; coincidental small-int overlap."
+      },
+      {
+        "child_table": "structure_removal",
+        "child_column": "structure_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Structure number is the structure's own identifier, not a reference to incidents/inspections/plan_sites; coincidental small-int overlap."
+      },
+      {
+        "child_table": "well_borehole",
+        "child_column": "botm_block_number",
+        "parent_table": "incident_of_noncompliance",
+        "parent_column": "inc_record_id",
+        "reason": "Block number is a geographic code, not a reference to incidents/inspections/plan_sites; coincidental overlap."
+      }
+    ],
+    "ignored": [
+      {
+        "item": {
+          "child_table": "inspection",
+          "child_column": "mms_company_num",
+          "parent_table": "inspection",
+          "parent_column": "inc_record_id",
+          "decision": "reject",
+          "reason": "Company code column, not an inc_record_id reference; coincidental numeric overlap across multiple unrelated parent tables."
+        },
+        "why": "not a listed found link or candidate"
+      }
+    ],
+    "error": null,
+    "called": true
+  },
+  "meaning": {
+    "called": true,
+    "batches": 1,
+    "tables": [
+      {
+        "table": "incident_of_noncompliance",
+        "role": "event_record",
+        "reason": "Row number key (inc_record_id), never referenced elsewhere; id_number and inc_number repeat without own attributes identifying the structure/company involved, and inc_issue_date/insp_date are business moments of an incident being issued and inspected. Rows are steps about structures/companies/leases tracked elsewhere.",
+        "dates": [
+          {
+            "column": "inc_issue_date",
+            "role": "business"
+          },
+          {
+            "column": "insp_date",
+            "role": "business"
+          }
+        ],
+        "activity_column": "inc_enfrc_code",
+        "entity_columns": [],
+        "id_columns": [
+          "id_number",
+          "inc_number",
+          "mms_company_num",
+          "structure_name",
+          "company_name"
+        ],
+        "noise": []
+      },
+      {
+        "table": "inspection",
+        "role": "event_record",
+        "reason": "Row number key (inspection_record_id), never referenced elsewhere. id_number repeats without attributes identifying the facility inspected, insp_end_date marks when inspection ended - a business event tied to a company/facility tracked elsewhere.",
+        "dates": [
+          {
+            "column": "insp_end_date",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "id_number",
+          "mms_company_num"
+        ],
+        "noise": []
+      },
+      {
+        "table": "lease",
+        "role": "entity",
+        "reason": "lease_number is a real business key referenced by many other tables (monthly_production, plan_site, platform_structure, structure_removal, well_borehole). lease_status_cd is a current state of the lease, not a step name.",
+        "dates": [],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [],
+        "noise": []
+      },
+      {
+        "table": "monthly_production",
+        "role": "event_record",
+        "reason": "No declared key; rows represent monthly production reports for a well/completion (api_well_number, lease_number) at production_date, a clear recurring business event with measures (oil/gas/water volumes). first_production_date is a constant-like attribute of the well, not itself an event in this table.",
+        "dates": [
+          {
+            "column": "production_date",
+            "role": "business"
+          },
+          {
+            "column": "first_production_date",
+            "role": "constant"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "api_well_number",
+          "lease_number",
+          "completion_name",
+          "field_name_code",
+          "operator_num",
+          "operator_name",
+          "unit_agreement_number"
+        ],
+        "noise": []
+      },
+      {
+        "table": "pipeline_segment",
+        "role": "entity",
+        "reason": "segment_num is a declared key never referenced elsewhere but repeats_with_attributes indicate it's a thing (pipeline segment) with many lifecycle dates (install/approval/abandonment) that are steps in its life, plus a current status_code.",
+        "dates": [
+          {
+            "column": "init_hs_dt",
+            "role": "business"
+          },
+          {
+            "column": "ppl_const_date",
+            "role": "business"
+          },
+          {
+            "column": "approved_date",
+            "role": "business"
+          },
+          {
+            "column": "aban_date",
+            "role": "business"
+          },
+          {
+            "column": "aban_aprv_dt",
+            "role": "business"
+          },
+          {
+            "column": "last_rev_date",
+            "role": "system"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [],
+        "noise": []
+      },
+      {
+        "table": "plan_site",
+        "role": "entity",
+        "reason": "plan_site_id is a row-number key but represents a distinct planned site (well or structure) with its own lifecycle dates (submission, final action, cancellation) - a thing tracked over time with location attributes and status codes.",
+        "dates": [
+          {
+            "column": "plan_sub_recv_dt",
+            "role": "business"
+          },
+          {
+            "column": "plan_fnl_actn_dt",
+            "role": "business"
+          },
+          {
+            "column": "site_cancel_dt",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "surf_lease_num",
+          "botm_lease_num"
+        ],
+        "noise": []
+      },
+      {
+        "table": "platform_application",
+        "role": "versioned",
+        "reason": "Composite key (platform_application_number, area_code) with version pairs on application_received_date; each row is a version of an application's lifecycle (received, approved, expired) for a platform tracked by its company/structure.",
+        "dates": [
+          {
+            "column": "application_received_date",
+            "role": "business"
+          },
+          {
+            "column": "platform_approved_date",
+            "role": "business"
+          },
+          {
+            "column": "platform_expiration_date",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "mms_company_num",
+          "surface_lease_number"
+        ],
+        "version": {
+          "key": "area_code",
+          "version": "application_received_date"
+        },
+        "noise": []
+      },
+      {
+        "table": "platform_structure",
+        "role": "entity",
+        "reason": "complex_id_num + structure_number is a declared key identifying a physical structure with repeating attributes (location, type) and lifecycle dates (install, removal, clearance) - a thing tracked over its life.",
+        "dates": [
+          {
+            "column": "install_date",
+            "role": "business"
+          },
+          {
+            "column": "removal_date",
+            "role": "business"
+          },
+          {
+            "column": "ste_clrnce_date",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "lease_number"
+        ],
+        "noise": []
+      },
+      {
+        "table": "structure_removal",
+        "role": "versioned",
+        "reason": "Composite key (application_number, submittal_type) representing versions of a structure removal application's steps: received, final action, removal, site clearance - events in the life of a structure tracked elsewhere.",
+        "dates": [
+          {
+            "column": "received_date",
+            "role": "business"
+          },
+          {
+            "column": "final_action_date",
+            "role": "business"
+          },
+          {
+            "column": "removal_date",
+            "role": "business"
+          },
+          {
+            "column": "site_clearance_date",
+            "role": "business"
+          }
+        ],
+        "activity_column": "submittal_type",
+        "entity_columns": [],
+        "id_columns": [
+          "lease_number",
+          "complex_id_number"
+        ],
+        "version": {
+          "key": "application_number",
+          "version": "submittal_type"
+        },
+        "noise": []
+      },
+      {
+        "table": "well_borehole",
+        "role": "entity",
+        "reason": "api_well_number is a declared key referenced by monthly_production; it identifies a well with lifecycle dates (spud, total depth, status) and location/physical attributes - a thing tracked over time.",
+        "dates": [
+          {
+            "column": "well_spud_date",
+            "role": "business"
+          },
+          {
+            "column": "total_depth_date",
+            "role": "business"
+          },
+          {
+            "column": "borehole_stat_dt",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "botm_lease_number",
+          "surf_lease_number"
+        ],
+        "noise": []
+      }
+    ],
+    "errors": []
+  }
+}

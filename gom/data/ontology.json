@@ -1,0 +1,1520 @@
+{
+ "classes": [
+  {
+   "name": "PlatformStructure",
+   "uri": "https://ascend.example/gom/ontology/PlatformStructure",
+   "label": "Platform Structure",
+   "comment": "A fixed or floating offshore platform/structure in the Gulf of Mexico.",
+   "parent": null
+  },
+  {
+   "name": "PlatformApplication",
+   "uri": "https://ascend.example/gom/ontology/PlatformApplication",
+   "label": "Platform Application",
+   "comment": "An application to install or modify a platform structure.",
+   "parent": null
+  },
+  {
+   "name": "StructureRemoval",
+   "uri": "https://ascend.example/gom/ontology/StructureRemoval",
+   "label": "Structure Removal",
+   "comment": "A record of decommissioning/removal of a platform structure.",
+   "parent": null
+  },
+  {
+   "name": "IncidentOfNoncompliance",
+   "uri": "https://ascend.example/gom/ontology/IncidentOfNoncompliance",
+   "label": "Incident of Noncompliance",
+   "comment": "A BSEE-issued INC against a structure or company.",
+   "parent": null
+  },
+  {
+   "name": "Inspection",
+   "uri": "https://ascend.example/gom/ontology/Inspection",
+   "label": "Inspection",
+   "comment": "A BSEE inspection event associated with a structure/company.",
+   "parent": null
+  },
+  {
+   "name": "WellBorehole",
+   "uri": "https://ascend.example/gom/ontology/WellBorehole",
+   "label": "Well Borehole",
+   "comment": "A drilled well/borehole with surface and bottom location data.",
+   "parent": null
+  },
+  {
+   "name": "MonthlyProduction",
+   "uri": "https://ascend.example/gom/ontology/MonthlyProduction",
+   "label": "Monthly Production",
+   "comment": "Monthly oil/gas/water production and injection volumes for a well completion.",
+   "parent": null
+  },
+  {
+   "name": "PipelineSegment",
+   "uri": "https://ascend.example/gom/ontology/PipelineSegment",
+   "label": "Pipeline Segment",
+   "comment": "A pipeline segment connecting an origin and destination location.",
+   "parent": null
+  },
+  {
+   "name": "Lease",
+   "uri": "https://ascend.example/gom/ontology/Lease",
+   "label": "Lease",
+   "comment": "An OCS lease identified by lease number and status.",
+   "parent": null
+  },
+  {
+   "name": "PlanSite",
+   "uri": "https://ascend.example/gom/ontology/PlanSite",
+   "label": "Plan Site",
+   "comment": "A site associated with an exploration/development plan.",
+   "parent": null
+  },
+  {
+   "name": "Company",
+   "uri": "https://ascend.example/gom/ontology/Company",
+   "label": "Company",
+   "comment": "An operator/business associate company.",
+   "parent": null
+  },
+  {
+   "name": "Regulation",
+   "uri": "https://ascend.example/gom/ontology/Regulation",
+   "label": "Regulation",
+   "comment": "A CFR regulatory subpart governing OCS operations.",
+   "parent": null
+  },
+  {
+   "name": "Obligation",
+   "uri": "https://ascend.example/gom/ontology/Obligation",
+   "label": "Obligation",
+   "comment": "A specific compliance obligation defined under a regulation.",
+   "parent": null
+  },
+  {
+   "name": "IncidentInvestigation",
+   "uri": "https://ascend.example/gom/ontology/IncidentInvestigation",
+   "label": "Incident Investigation",
+   "comment": "A BSEE investigation into an offshore incident.",
+   "parent": null
+  },
+  {
+   "name": "Equipment",
+   "uri": "https://ascend.example/gom/ontology/Equipment",
+   "label": "Equipment",
+   "comment": "Equipment or component involved in an incident.",
+   "parent": null
+  },
+  {
+   "name": "Cause",
+   "uri": "https://ascend.example/gom/ontology/Cause",
+   "label": "Cause",
+   "comment": "A contributing or root cause identified in an incident investigation.",
+   "parent": null
+  }
+ ],
+ "properties": [
+  {
+   "name": "hasLease",
+   "type": "object",
+   "domain": [
+    "PlatformStructure",
+    "StructureRemoval",
+    "WellBorehole",
+    "MonthlyProduction",
+    "PipelineSegment",
+    "PlanSite"
+   ],
+   "range": [
+    "Lease"
+   ],
+   "label": "has lease",
+   "comment": "Links a record to its associated lease.",
+   "uri": "https://ascend.example/gom/ontology/hasLease"
+  },
+  {
+   "name": "locatedOnStructure",
+   "type": "object",
+   "domain": [
+    "IncidentOfNoncompliance",
+    "StructureRemoval"
+   ],
+   "range": [
+    "PlatformStructure"
+   ],
+   "label": "located on structure",
+   "comment": "Links an INC or removal record to the platform structure.",
+   "uri": "https://ascend.example/gom/ontology/locatedOnStructure"
+  },
+  {
+   "name": "inspectsStructure",
+   "type": "object",
+   "domain": [
+    "Inspection"
+   ],
+   "range": [
+    "PlatformStructure"
+   ],
+   "label": "inspects structure",
+   "comment": "Links an inspection to the inspected platform structure.",
+   "uri": "https://ascend.example/gom/ontology/inspectsStructure"
+  },
+  {
+   "name": "originatesAtStructure",
+   "type": "object",
+   "domain": [
+    "PipelineSegment"
+   ],
+   "range": [
+    "PlatformStructure"
+   ],
+   "label": "originates at structure",
+   "comment": "Pipeline segment origin location at a platform structure.",
+   "uri": "https://ascend.example/gom/ontology/originatesAtStructure"
+  },
+  {
+   "name": "terminatesAtStructure",
+   "type": "object",
+   "domain": [
+    "PipelineSegment"
+   ],
+   "range": [
+    "PlatformStructure"
+   ],
+   "label": "terminates at structure",
+   "comment": "Pipeline segment destination location at a platform structure.",
+   "uri": "https://ascend.example/gom/ontology/terminatesAtStructure"
+  },
+  {
+   "name": "appliesToStructure",
+   "type": "object",
+   "domain": [
+    "PlatformApplication"
+   ],
+   "range": [
+    "PlatformStructure"
+   ],
+   "label": "applies to structure",
+   "comment": "Links a platform application to the resulting/related structure.",
+   "uri": "https://ascend.example/gom/ontology/appliesToStructure"
+  },
+  {
+   "name": "producesFromWell",
+   "type": "object",
+   "domain": [
+    "MonthlyProduction"
+   ],
+   "range": [
+    "WellBorehole"
+   ],
+   "label": "produces from well",
+   "comment": "Links monthly production to its well borehole.",
+   "uri": "https://ascend.example/gom/ontology/producesFromWell"
+  },
+  {
+   "name": "operatedByCompany",
+   "type": "object",
+   "domain": [
+    "PlatformStructure",
+    "WellBorehole",
+    "MonthlyProduction",
+    "IncidentOfNoncompliance",
+    "Inspection",
+    "PipelineSegment",
+    "PlatformApplication",
+    "StructureRemoval"
+   ],
+   "range": [
+    "Company"
+   ],
+   "label": "operated by company",
+   "comment": "Links a record to the operating company.",
+   "uri": "https://ascend.example/gom/ontology/operatedByCompany"
+  },
+  {
+   "name": "definesObligation",
+   "type": "object",
+   "domain": [
+    "Regulation"
+   ],
+   "range": [
+    "Obligation"
+   ],
+   "label": "defines obligation",
+   "comment": "A regulation defines a compliance obligation.",
+   "uri": "https://ascend.example/gom/ontology/definesObligation"
+  },
+  {
+   "name": "relatedToIncidentOfNoncompliance",
+   "type": "object",
+   "domain": [
+    "Obligation"
+   ],
+   "range": [
+    "IncidentOfNoncompliance"
+   ],
+   "label": "related to INC",
+   "comment": "Associates an obligation with incidents of noncompliance it governs.",
+   "uri": "https://ascend.example/gom/ontology/relatedToIncidentOfNoncompliance"
+  },
+  {
+   "name": "involvesEquipment",
+   "type": "object",
+   "domain": [
+    "IncidentInvestigation"
+   ],
+   "range": [
+    "Equipment"
+   ],
+   "label": "involves equipment",
+   "comment": "Links an incident investigation to equipment involved.",
+   "uri": "https://ascend.example/gom/ontology/involvesEquipment"
+  },
+  {
+   "name": "hasCause",
+   "type": "object",
+   "domain": [
+    "IncidentInvestigation"
+   ],
+   "range": [
+    "Cause"
+   ],
+   "label": "has cause",
+   "comment": "Links an incident investigation to an identified cause.",
+   "uri": "https://ascend.example/gom/ontology/hasCause"
+  },
+  {
+   "name": "occursAtStructure",
+   "type": "object",
+   "domain": [
+    "IncidentInvestigation"
+   ],
+   "range": [
+    "PlatformStructure"
+   ],
+   "label": "occurs at structure",
+   "comment": "Links an incident investigation to the platform structure/area/block where it occurred.",
+   "uri": "https://ascend.example/gom/ontology/occursAtStructure"
+  },
+  {
+   "name": "structureName",
+   "type": "data",
+   "domain": [
+    "PlatformStructure"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "structure name",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/structureName"
+  },
+  {
+   "name": "complexIdNumber",
+   "type": "data",
+   "domain": [
+    "PlatformStructure"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "complex id number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/complexIdNumber"
+  },
+  {
+   "name": "areaCode",
+   "type": "data",
+   "domain": [
+    "PlatformStructure",
+    "PlatformApplication",
+    "StructureRemoval",
+    "MonthlyProduction",
+    "PlanSite"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "area code",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/areaCode"
+  },
+  {
+   "name": "blockNumber",
+   "type": "data",
+   "domain": [
+    "PlatformStructure",
+    "PlatformApplication",
+    "StructureRemoval",
+    "PlanSite"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "block number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/blockNumber"
+  },
+  {
+   "name": "waterDepth",
+   "type": "data",
+   "domain": [
+    "PlatformStructure",
+    "PlatformApplication",
+    "StructureRemoval",
+    "WellBorehole",
+    "PlanSite",
+    "PipelineSegment"
+   ],
+   "range": [
+    "xsd:double"
+   ],
+   "label": "water depth",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/waterDepth"
+  },
+  {
+   "name": "installDate",
+   "type": "data",
+   "domain": [
+    "PlatformStructure"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "install date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/installDate"
+  },
+  {
+   "name": "removalDate",
+   "type": "data",
+   "domain": [
+    "PlatformStructure",
+    "StructureRemoval"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "removal date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/removalDate"
+  },
+  {
+   "name": "leaseNumber",
+   "type": "data",
+   "domain": [
+    "Lease"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "lease number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/leaseNumber"
+  },
+  {
+   "name": "leaseStatusCode",
+   "type": "data",
+   "domain": [
+    "Lease"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "lease status code",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/leaseStatusCode"
+  },
+  {
+   "name": "apiWellNumber",
+   "type": "data",
+   "domain": [
+    "WellBorehole",
+    "MonthlyProduction"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "API well number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/apiWellNumber"
+  },
+  {
+   "name": "wellSpudDate",
+   "type": "data",
+   "domain": [
+    "WellBorehole"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "well spud date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/wellSpudDate"
+  },
+  {
+   "name": "productionDate",
+   "type": "data",
+   "domain": [
+    "MonthlyProduction"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "production date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/productionDate"
+  },
+  {
+   "name": "monthlyOilVolume",
+   "type": "data",
+   "domain": [
+    "MonthlyProduction"
+   ],
+   "range": [
+    "xsd:double"
+   ],
+   "label": "monthly oil volume",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/monthlyOilVolume"
+  },
+  {
+   "name": "monthlyGasVolume",
+   "type": "data",
+   "domain": [
+    "MonthlyProduction"
+   ],
+   "range": [
+    "xsd:double"
+   ],
+   "label": "monthly gas volume",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/monthlyGasVolume"
+  },
+  {
+   "name": "segmentNumber",
+   "type": "data",
+   "domain": [
+    "PipelineSegment"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "segment number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/segmentNumber"
+  },
+  {
+   "name": "segmentLength",
+   "type": "data",
+   "domain": [
+    "PipelineSegment"
+   ],
+   "range": [
+    "xsd:double"
+   ],
+   "label": "segment length",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/segmentLength"
+  },
+  {
+   "name": "incNumber",
+   "type": "data",
+   "domain": [
+    "IncidentOfNoncompliance"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "INC number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/incNumber"
+  },
+  {
+   "name": "incIssueDate",
+   "type": "data",
+   "domain": [
+    "IncidentOfNoncompliance"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "INC issue date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/incIssueDate"
+  },
+  {
+   "name": "inspectionEndDate",
+   "type": "data",
+   "domain": [
+    "Inspection"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "inspection end date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/inspectionEndDate"
+  },
+  {
+   "name": "companyName",
+   "type": "data",
+   "domain": [
+    "Company"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "company name",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/companyName"
+  },
+  {
+   "name": "mmsCompanyNumber",
+   "type": "data",
+   "domain": [
+    "Company"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "MMS company number",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/mmsCompanyNumber"
+  },
+  {
+   "name": "regulationCitation",
+   "type": "data",
+   "domain": [
+    "Regulation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "regulation citation",
+   "comment": "e.g., 30 CFR 250 Subpart A.",
+   "uri": "https://ascend.example/gom/ontology/regulationCitation"
+  },
+  {
+   "name": "obligationDescription",
+   "type": "data",
+   "domain": [
+    "Obligation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "obligation description",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/obligationDescription"
+  },
+  {
+   "name": "incidentDesignation",
+   "type": "data",
+   "domain": [
+    "IncidentInvestigation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "incident designation",
+   "comment": "Area/block/platform designation code for the incident, e.g., EC 338 A.",
+   "uri": "https://ascend.example/gom/ontology/incidentDesignation"
+  },
+  {
+   "name": "incidentDate",
+   "type": "data",
+   "domain": [
+    "IncidentInvestigation"
+   ],
+   "range": [
+    "xsd:date"
+   ],
+   "label": "incident date",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/incidentDate"
+  },
+  {
+   "name": "incidentDescription",
+   "type": "data",
+   "domain": [
+    "IncidentInvestigation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "incident description",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/incidentDescription"
+  },
+  {
+   "name": "equipmentName",
+   "type": "data",
+   "domain": [
+    "Equipment"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "equipment name",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/equipmentName"
+  },
+  {
+   "name": "causeDescription",
+   "type": "data",
+   "domain": [
+    "Cause"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "label": "cause description",
+   "comment": null,
+   "uri": "https://ascend.example/gom/ontology/causeDescription"
+  }
+ ],
+ "schema": [
+  {
+   "name": "platform_structure",
+   "rows": null,
+   "columns": [
+    {
+     "name": "area_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "block_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "field_name_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "struc_type_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "bus_asc_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "complex_id_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "maj_struc_flag",
+     "type": "TEXT"
+    },
+    {
+     "name": "install_date",
+     "type": "DATE"
+    },
+    {
+     "name": "removal_date",
+     "type": "DATE"
+    },
+    {
+     "name": "district_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "heliport_flag",
+     "type": "TEXT"
+    },
+    {
+     "name": "lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "water_depth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "latitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "longitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "nad_year_cd",
+     "type": "TEXT"
+    },
+    {
+     "name": "proj_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "ptfrm_x_location",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "ptfrm_y_location",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surf_n_s_dist",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_n_s_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_e_w_dist",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_e_w_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "attended_8_hr_fl",
+     "type": "TEXT"
+    },
+    {
+     "name": "manned_24_hr_fl",
+     "type": "TEXT"
+    },
+    {
+     "name": "ste_clrnce_date",
+     "type": "DATE"
+    }
+   ]
+  },
+  {
+   "name": "platform_application",
+   "rows": null,
+   "columns": [
+    {
+     "name": "application_received_date",
+     "type": "DATE"
+    },
+    {
+     "name": "platform_application_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "bus_asc_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "mms_company_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "temporary_structure_flag",
+     "type": "TEXT"
+    },
+    {
+     "name": "platform_expiration_date",
+     "type": "DATE"
+    },
+    {
+     "name": "surface_lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "area_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "block_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "surface_n_s_distance",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surface_n_s_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "surface_e_w_distance",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surface_e_w_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "water_depth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "platform_approved_date",
+     "type": "DATE"
+    },
+    {
+     "name": "pvp_flag",
+     "type": "TEXT"
+    }
+   ]
+  },
+  {
+   "name": "structure_removal",
+   "rows": null,
+   "columns": [
+    {
+     "name": "bus_asc_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "mms_company_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "application_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "received_date",
+     "type": "DATE"
+    },
+    {
+     "name": "final_action_date",
+     "type": "DATE"
+    },
+    {
+     "name": "removal_date",
+     "type": "DATE"
+    },
+    {
+     "name": "site_clearance_date",
+     "type": "DATE"
+    },
+    {
+     "name": "submittal_type",
+     "type": "TEXT"
+    },
+    {
+     "name": "lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "area_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "block_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "proposed_removal_date",
+     "type": "TEXT"
+    },
+    {
+     "name": "proposed_removal_method",
+     "type": "TEXT"
+    },
+    {
+     "name": "district_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "complex_id_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "water_depth",
+     "type": "DOUBLE PRECISION"
+    }
+   ]
+  },
+  {
+   "name": "incident_of_noncompliance",
+   "rows": null,
+   "columns": [
+    {
+     "name": "inc_record_id",
+     "type": "INTEGER"
+    },
+    {
+     "name": "id_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "inc_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "inc_enfrc_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "structure_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "mms_company_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "company_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "inc_issue_date",
+     "type": "DATE"
+    },
+    {
+     "name": "insp_date",
+     "type": "DATE"
+    }
+   ]
+  },
+  {
+   "name": "inspection",
+   "rows": null,
+   "columns": [
+    {
+     "name": "inspection_record_id",
+     "type": "INTEGER"
+    },
+    {
+     "name": "insp_end_date",
+     "type": "DATE"
+    },
+    {
+     "name": "bus_asc_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "id_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "inccount",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "mms_company_num",
+     "type": "TEXT"
+    }
+   ]
+  },
+  {
+   "name": "well_borehole",
+   "rows": null,
+   "columns": [
+    {
+     "name": "api_well_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "well_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "well_name_suffix",
+     "type": "TEXT"
+    },
+    {
+     "name": "botm_lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "botm_area_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "botm_block_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "company_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "well_spud_date",
+     "type": "DATE"
+    },
+    {
+     "name": "bh_total_md",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "well_bore_tvd",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "well_td_ss",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "rkb_elevation",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "well_bp_st_kickoff_md",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "total_depth_date",
+     "type": "DATE"
+    },
+    {
+     "name": "borehole_stat_dt",
+     "type": "DATE"
+    },
+    {
+     "name": "well_type_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "borehole_stat_cd",
+     "type": "TEXT"
+    },
+    {
+     "name": "casing_cut_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "water_depth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "undwtr_comp_stub",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_latitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surf_longitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "botm_latitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "botm_longitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "region_code",
+     "type": "TEXT"
+    }
+   ]
+  },
+  {
+   "name": "monthly_production",
+   "rows": null,
+   "columns": [
+    {
+     "name": "lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "completion_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "production_date",
+     "type": "DATE"
+    },
+    {
+     "name": "days_on_prod",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "product_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "monthly_oil_volume",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "monthly_gas_volume",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "monthly_water_volume",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "api_well_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "well_status_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "area_block_bottom_area_bottom_block",
+     "type": "TEXT"
+    },
+    {
+     "name": "operator_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "operator_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "field_name_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "injection_volume",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "production_interval_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "first_production_date",
+     "type": "DATE"
+    },
+    {
+     "name": "unit_agreement_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "unit_aloc_suffix",
+     "type": "TEXT"
+    }
+   ]
+  },
+  {
+   "name": "pipeline_segment",
+   "rows": null,
+   "columns": [
+    {
+     "name": "segment_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "seg_length",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "orig_id_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "orig_ar_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "orig_blk_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "orig_lse_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "dest_id_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "dest_ar_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "dest_blk_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "dest_lse_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "aban_aprv_dt",
+     "type": "DATE"
+    },
+    {
+     "name": "aban_date",
+     "type": "DATE"
+    },
+    {
+     "name": "approved_date",
+     "type": "DATE"
+    },
+    {
+     "name": "auth_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "bd_ppl_sdv_fl",
+     "type": "TEXT"
+    },
+    {
+     "name": "bur_dsgn_fl",
+     "type": "TEXT"
+    },
+    {
+     "name": "cat_life_tm",
+     "type": "TEXT"
+    },
+    {
+     "name": "dep_flag",
+     "type": "TEXT"
+    },
+    {
+     "name": "ppl_const_date",
+     "type": "DATE"
+    },
+    {
+     "name": "lk_detec_fl",
+     "type": "TEXT"
+    },
+    {
+     "name": "last_rev_date",
+     "type": "DATE"
+    },
+    {
+     "name": "init_hs_dt",
+     "type": "DATE"
+    },
+    {
+     "name": "fed_st_lgth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "status_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "ppl_size_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "row_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "recv_maop_prss",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "recv_seg_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "prpsl_con_dt",
+     "type": "DATE"
+    },
+    {
+     "name": "prod_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "sys_desig_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "row_permittee_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "facil_operator",
+     "type": "TEXT"
+    },
+    {
+     "name": "min_wtr_dpth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "max_wtr_dpth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "prot_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "maop_prss",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "cathodic_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "bidir_flag",
+     "type": "TEXT"
+    },
+    {
+     "name": "bd_ppl_fsv_fl",
+     "type": "TEXT"
+    },
+    {
+     "name": "aprv_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "aban_type",
+     "type": "TEXT"
+    }
+   ]
+  },
+  {
+   "name": "lease",
+   "rows": null,
+   "columns": [
+    {
+     "name": "lease_number",
+     "type": "TEXT"
+    },
+    {
+     "name": "lease_status_cd",
+     "type": "TEXT"
+    }
+   ]
+  },
+  {
+   "name": "plan_site",
+   "rows": null,
+   "columns": [
+    {
+     "name": "plan_site_id",
+     "type": "INTEGER"
+    },
+    {
+     "name": "plan_ctrl_cd",
+     "type": "TEXT"
+    },
+    {
+     "name": "plan_ctrl_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "plan_site_type",
+     "type": "TEXT"
+    },
+    {
+     "name": "plan_site_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "site_cancel_dt",
+     "type": "DATE"
+    },
+    {
+     "name": "plan_fnl_actn_cd",
+     "type": "TEXT"
+    },
+    {
+     "name": "plan_fnl_actn_dt",
+     "type": "DATE"
+    },
+    {
+     "name": "surf_e_w_dist",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_e_w_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_n_s_dist",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_n_s_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_area_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_block_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_prot_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_lease_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_proj_zone",
+     "type": "TEXT"
+    },
+    {
+     "name": "surf_x_coord_loc",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surf_y_coord_loc",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surf_latitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "surf_longitude",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "botm_lease_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "botm_area_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "botm_block_num",
+     "type": "TEXT"
+    },
+    {
+     "name": "water_depth",
+     "type": "DOUBLE PRECISION"
+    },
+    {
+     "name": "plan_type_code",
+     "type": "TEXT"
+    },
+    {
+     "name": "plan_sub_recv_dt",
+     "type": "DATE"
+    }
+   ]
+  }
+ ]
+}

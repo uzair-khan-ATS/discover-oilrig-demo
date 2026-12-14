@@ -1,0 +1,129 @@
+[
+ {
+  "from": "monthly_production.api_well_number",
+  "to": "well_borehole.api_well_number",
+  "origin": "discover",
+  "reason": "Name match, high coverage, identifies the well a production record belongs to - a true business object reference.",
+  "rows": 14979,
+  "matched": 14870,
+  "coverage": 0.9927231457373656
+ },
+ {
+  "from": "monthly_production.lease_number",
+  "to": "lease.lease_number",
+  "origin": "discover",
+  "reason": "Name match, high coverage, lease is a legitimate business object identified by this code.",
+  "rows": 14978,
+  "matched": 14882,
+  "coverage": 0.9935905995460008
+ },
+ {
+  "from": "plan_site.surf_lease_num",
+  "to": "lease.lease_number",
+  "origin": "discover",
+  "reason": "Name match (surface lease number), full coverage, identifies the lease associated with the surface location.",
+  "rows": 3038,
+  "matched": 3038,
+  "coverage": 1
+ },
+ {
+  "from": "platform_structure.lease_number",
+  "to": "lease.lease_number",
+  "origin": "discover",
+  "reason": "Name match, high coverage, identifies the lease a platform structure is on.",
+  "rows": 282,
+  "matched": 281,
+  "coverage": 0.9964539007092199
+ },
+ {
+  "from": "structure_removal.lease_number",
+  "to": "lease.lease_number",
+  "origin": "discover",
+  "reason": "Name match, high coverage, identifies the lease related to the removal event.",
+  "rows": 207,
+  "matched": 205,
+  "coverage": 0.9903381642512077
+ },
+ {
+  "from": "well_borehole.botm_lease_number",
+  "to": "lease.lease_number",
+  "origin": "discover",
+  "reason": "Name match, full coverage, identifies lease at bottom hole location.",
+  "rows": 2504,
+  "matched": 2504,
+  "coverage": 1
+ },
+ {
+  "from": "well_borehole.surf_lease_number",
+  "to": "lease.lease_number",
+  "origin": "discover",
+  "reason": "Name match, high coverage, identifies lease at surface location.",
+  "rows": 2504,
+  "matched": 2502,
+  "coverage": 0.9992012779552716
+ },
+ {
+  "from": "incident_of_noncompliance.(id_number, structure_number)",
+  "to": "platform_structure.(complex_id_num, structure_number)",
+  "rows": 6794,
+  "matched": 6793,
+  "coverage": 0.9998528113040919,
+  "origin": "discover"
+ },
+ {
+  "from": "structure_removal.(complex_id_number, structure_number)",
+  "to": "platform_structure.(complex_id_num, structure_number)",
+  "rows": 208,
+  "matched": 208,
+  "coverage": 1,
+  "origin": "discover"
+ },
+ {
+  "from": "inspection.id_number",
+  "to": "platform_structure.complex_id_num",
+  "rows": 8497,
+  "matched": 7397,
+  "coverage": 0.8705425444274449,
+  "origin": "measured"
+ },
+ {
+  "from": "platform_application.(area_code, block_number, structure_name)",
+  "to": "platform_structure.(area_code, block_number, structure_name)",
+  "rows": 60,
+  "matched": 48,
+  "coverage": 0.8,
+  "origin": "measured"
+ },
+ {
+  "from": "pipeline_segment.orig_lse_num",
+  "to": "lease.lease_number",
+  "rows": 508,
+  "matched": 452,
+  "coverage": 0.889763779527559,
+  "origin": "measured"
+ },
+ {
+  "from": "pipeline_segment.dest_lse_num",
+  "to": "lease.lease_number",
+  "rows": 502,
+  "matched": 376,
+  "coverage": 0.749003984063745,
+  "origin": "measured"
+ },
+ {
+  "from": "pipeline_segment.(orig_ar_code, orig_blk_num)",
+  "to": "platform_structure.(area_code, block_number)",
+  "rows": 517,
+  "matched": 418,
+  "coverage": 0.8085106382978723,
+  "origin": "measured"
+ },
+ {
+  "from": "pipeline_segment.(dest_ar_code, dest_blk_num)",
+  "to": "platform_structure.(area_code, block_number)",
+  "rows": 516,
+  "matched": 381,
+  "coverage": 0.7383720930232558,
+  "origin": "measured"
+ }
+]

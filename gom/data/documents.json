@@ -1,0 +1,1463 @@
+{
+ "built": "2026-12-11T07:32:37.195Z",
+ "docs": [
+  {
+   "file": "BSEE_1014-0001_Subpart_F_Well_Workover_Supporting_Statement_2026.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 22269,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0001",
+    "cfr_reference": "30 CFR 250 Subpart F",
+    "title": "Oil and Gas Well-Workover Operations",
+    "scope": "Well-workover operations on the OCS, including safety devices, field workover rules, well-control postings, and sustained casing pressure notifications.",
+    "governs_tables": [
+     "well_borehole"
+    ],
+    "obligations": [
+     {
+      "requirement": "Document weekly traveling-block safety device results in operations log",
+      "section": "250.611",
+      "kind": "record"
+     },
+     {
+      "requirement": "Request establishment, amendment, or cancellation of field well-workover rules",
+      "section": "250.612",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Submit End of Operations Report for initial recompletion into new zone",
+      "section": "250.613",
+      "kind": "report"
+     },
+     {
+      "requirement": "Post stands pullable before filling hole and fluid volume",
+      "section": "250.614",
+      "kind": "record"
+     },
+     {
+      "requirement": "Notify BSEE of observed sustained casing pressure on well",
+      "section": "250.619",
+      "kind": "notification"
+     }
+    ],
+    "annual_burden_hours": 5284,
+    "annual_responses": 1933,
+    "respondents": "Federal OCS oil, gas, sulfur lessees, operators, pipeline ROW holders"
+   },
+   "grounded": {
+    "tables": [
+     "well_borehole"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0003_Production_Safety_Systems_Supporting_Statement_2025.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 37411,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0003",
+    "cfr_reference": "30 CFR 250 Subpart H",
+    "title": "Oil and Gas Production Safety Systems",
+    "scope": "Design, approval, installation, testing, maintenance, and recordkeeping for production safety systems and safety and pollution prevention equipment on OCS facilities.",
+    "governs_tables": [
+     "platform_structure",
+     "well_borehole",
+     "inspection"
+    ],
+    "obligations": [
+     {
+      "requirement": "Submit production safety system application for approval",
+      "section": "250.842",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Request pre-production inspection; notify BSEE 72 hours before production",
+      "section": "250.880",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Notify manufacturer and OORP of SPPE failure within 30 days",
+      "section": "250.803",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Investigate SPPE failure and document results within 120 days",
+      "section": "250.803",
+      "kind": "report"
+     },
+     {
+      "requirement": "Maintain safety device records for 2 years",
+      "section": "250.890",
+      "kind": "record"
+     },
+     {
+      "requirement": "Maintain erosion control program records for 2 years",
+      "section": "250.864",
+      "kind": "record"
+     },
+     {
+      "requirement": "Submit as-built diagram certification within 90 days after production",
+      "section": "250.842",
+      "kind": "report"
+     },
+     {
+      "requirement": "Annually inspect foam concentrates and tanks",
+      "section": "250.861",
+      "kind": "test"
+     }
+    ],
+    "annual_burden_hours": 91250,
+    "annual_responses": 7454,
+    "respondents": "Federal OCS oil, gas, and sulfur lessees and operators"
+   },
+   "grounded": {
+    "tables": [
+     "platform_structure",
+     "well_borehole",
+     "inspection"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0004_Subpart_E_Well_Completion_Supporting_Statement_2026.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 24324,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0004",
+    "cfr_reference": "30 CFR 250 Subpart E",
+    "title": "Oil and Gas Well-Completion Operations",
+    "scope": "Well-completion operations on the OCS, including crown block safety, BOP equipment, casing integrity, and sustained casing pressure monitoring.",
+    "governs_tables": [
+     "well_borehole"
+    ],
+    "obligations": [
+     {
+      "requirement": "Record weekly traveling-block safety device results in operations log",
+      "section": "250.511",
+      "kind": "record"
+     },
+     {
+      "requirement": "Request establishment, amendment, or cancellation of well-completion field rules",
+      "section": "250.512",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Post drill pipe stands pullable and well-control fluid volume",
+      "section": "250.514",
+      "kind": "record"
+     },
+     {
+      "requirement": "Retain casing pressure and diagnostic test records for 2 years",
+      "section": "250.524",
+      "kind": "record"
+     },
+     {
+      "requirement": "Submit casing pressure request with additional information",
+      "section": "250.526",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Submit corrective action plan; notify BSEE after completion",
+      "section": "250.530",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Submit casing pressure diagnostic test data within 14 days",
+      "section": "250.530",
+      "kind": "test"
+     }
+    ],
+    "annual_burden_hours": 8921,
+    "annual_responses": 2225,
+    "respondents": "OCS oil, gas, sulfur lessees, operators, pipeline ROW holders"
+   },
+   "grounded": {
+    "tables": [
+     "well_borehole"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0010_Subpart_Q_Decommissioning_Supporting_Statement_2026.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 31464,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0010",
+    "cfr_reference": "30 CFR 250 Subpart Q",
+    "title": "Decommissioning Activities",
+    "scope": "Decommissioning of platforms, wells, and pipelines, including temporary abandonment, site clearance, platform removal, and decommissioning cost reporting.",
+    "governs_tables": [
+     "structure_removal",
+     "well_borehole",
+     "pipeline_segment",
+     "platform_structure"
+    ],
+    "obligations": [
+     {
+      "requirement": "Submit decommissioning work plan within 150 days of order",
+      "section": "250.1704",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Report decommissioning expenditures within 120 days after completion",
+      "section": "250.1704",
+      "kind": "report"
+     },
+     {
+      "requirement": "Notify BSEE 48 hours before platform removal",
+      "section": "250.1725",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Submit final application to remove platform or facility",
+      "section": "250.1727",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Submit post platform removal report",
+      "section": "250.1729",
+      "kind": "report"
+     },
+     {
+      "requirement": "Verify site clearance and submit certification letter",
+      "section": "250.1743",
+      "kind": "record"
+     },
+     {
+      "requirement": "Apply to decommission pipeline in place or remove",
+      "section": "250.1751",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Submit post pipeline decommissioning report",
+      "section": "250.1753",
+      "kind": "report"
+     }
+    ],
+    "annual_burden_hours": 19965,
+    "annual_responses": 984,
+    "respondents": "OCS oil, gas, sulfur lessees, operators, pipeline ROW holders"
+   },
+   "grounded": {
+    "tables": [
+     "structure_removal",
+     "well_borehole",
+     "pipeline_segment",
+     "platform_structure"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0011_Subpart_I_Platforms_and_Structures_Supporting_Statement_2023.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 32361,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0011",
+    "cfr_reference": "30 CFR 250 Subpart I",
+    "title": "Platforms and Structures",
+    "scope": "Structural integrity of OCS fixed and floating platforms: design, fabrication, installation, modification, repair, inspection, and assessment.",
+    "governs_tables": [
+     "platform_application",
+     "platform_structure"
+    ],
+    "obligations": [
+     {
+      "requirement": "Submit application to install platform or major modification/repair",
+      "section": "250.900",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Notify BSEE within 24 hours of damage and emergency repairs",
+      "section": "250.900",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Submit installation date and as-built location within 45 days",
+      "section": "250.900",
+      "kind": "report"
+     },
+     {
+      "requirement": "Retain as-built drawings, design, inspection records for platform life",
+      "section": "250.903",
+      "kind": "record"
+     },
+     {
+      "requirement": "Submit Platform Verification Program schedule and CVA nomination",
+      "section": "250.911",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Submit CVA design phase reports and recommendations",
+      "section": "250.916",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit annual platform inspection report by November 1",
+      "section": "250.919",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit list of operated platforms every 5 years",
+      "section": "250.920",
+      "kind": "report"
+     }
+    ],
+    "annual_burden_hours": 92786,
+    "annual_responses": 362,
+    "respondents": "Federal OCS oil, gas, or sulfur lessees and operators"
+   },
+   "grounded": {
+    "tables": [
+     "platform_application",
+     "platform_structure"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0016_Subpart_J_Pipelines_Supporting_Statement_2024.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 32094,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0016",
+    "cfr_reference": "30 CFR 250 Subpart J",
+    "title": "Pipelines and Pipeline Rights-of-Way",
+    "scope": "Design, installation, operation, modification, inspection, repair, assignment and relinquishment of OCS pipelines and pipeline right-of-way grants",
+    "governs_tables": [
+     "pipeline_segment"
+    ],
+    "obligations": [
+     {
+      "requirement": "Submit application to install new lease-term pipeline",
+      "section": "250.1000",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Submit application for new pipeline ROW grant and pipeline",
+      "section": "250.1015",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Submit application to modify pipeline ROW grant or ROW pipeline",
+      "section": "250.1017",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Inspect pipeline routes for leakage and keep records 2 years",
+      "section": "250.1005",
+      "kind": "record"
+     },
+     {
+      "requirement": "Notify BSEE before constructing pipeline or conducting pressure test",
+      "section": "250.1008",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Submit pipeline construction report",
+      "section": "250.1008",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit pipe-to-electrolyte potential measurement results",
+      "section": "250.1008",
+      "kind": "test"
+     },
+     {
+      "requirement": "Submit Form BSEE-0149 for pipeline ROW grant assignment",
+      "section": "250.1018",
+      "kind": "approval"
+     }
+    ],
+    "annual_burden_hours": 34206,
+    "annual_responses": 2802,
+    "respondents": "OCS lessees, lease operators, and pipeline ROW holders"
+   },
+   "grounded": {
+    "tables": [
+     "pipeline_segment"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0017_SEMS_Program_Supporting_Statement_2024.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 31140,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0017",
+    "cfr_reference": "30 CFR 250 Subpart S",
+    "title": "Safety and Environmental Management Systems",
+    "scope": "Operator SEMS programs, job safety analyses, third-party audits, corrective action plans, recordkeeping, and annual Form BSEE-0131 performance measures data.",
+    "governs_tables": [],
+    "obligations": [
+     {
+      "requirement": "Have and maintain a SEMS program; provide on request",
+      "section": "250.1900",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Supervisor conducts and signs JSA before job starts",
+      "section": "250.1911",
+      "kind": "record"
+     },
+     {
+      "requirement": "Submit Form BSEE-0131 performance measures data annually",
+      "section": "250.1929",
+      "kind": "report"
+     },
+     {
+      "requirement": "Notify BSEE of audit plan 30 days before audit",
+      "section": "250.1920",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Submit audit report of findings and deficiencies",
+      "section": "250.1920",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit corrective action plan within 60 days of audit",
+      "section": "250.1920",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Retain SEMS audit records for 6 years onshore",
+      "section": "250.1928",
+      "kind": "record"
+     },
+     {
+      "requirement": "Post notice of rights to report unsafe practices",
+      "section": "250.1933",
+      "kind": "notification"
+     }
+    ],
+    "annual_burden_hours": 1487634,
+    "annual_responses": 686,
+    "respondents": "OCS oil, gas, sulfur lessees, operators, third parties"
+   },
+   "grounded": {
+    "tables": []
+   }
+  },
+  {
+   "file": "BSEE_1014-0018_Subpart_D_Drilling_Supporting_Statement_2023.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 43268,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0018",
+    "cfr_reference": "30 CFR 250 Subpart D",
+    "title": "Oil and Gas Drilling Operations",
+    "scope": "Information collection for OCS oil and gas drilling operations, including end of operations reports, well activity reports, H2S safety, and source containment.",
+    "governs_tables": [
+     "well_borehole"
+    ],
+    "obligations": [
+     {
+      "requirement": "Submit End of Operations Report, Form BSEE-0125",
+      "section": "250.465",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit weekly or daily well activity reports, Forms BSEE-0133/0133S",
+      "section": "250.428",
+      "kind": "report"
+     },
+     {
+      "requirement": "Record pressure integrity test results and hole behavior",
+      "section": "250.427",
+      "kind": "record"
+     },
+     {
+      "requirement": "Obtain District Manager approval before remedial actions",
+      "section": "250.428",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Record daily drilling fluid and materials inventory",
+      "section": "250.458",
+      "kind": "record"
+     },
+     {
+      "requirement": "Submit contingency plans for operations in H2S areas",
+      "section": "250.490",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Record H2S sensor testing and calibrations",
+      "section": "250.490",
+      "kind": "test"
+     },
+     {
+      "requirement": "Notify BSEE without delay of unplanned H2S releases",
+      "section": "250.490",
+      "kind": "notification"
+     }
+    ],
+    "annual_burden_hours": 83993,
+    "annual_responses": 63744,
+    "respondents": "Federal OCS oil, gas, and sulfur lessees and operators"
+   },
+   "grounded": {
+    "tables": [
+     "well_borehole"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0022_Subpart_A_General_Supporting_Statement_2023.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 39333,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0022",
+    "cfr_reference": "30 CFR 250 Subpart A",
+    "title": "General",
+    "scope": "General requirements for OCS oil, gas, and sulfur operations: cranes, welding, INCs, suspensions, incident reporting, lease status, and storm damage reporting.",
+    "governs_tables": [
+     "incident_of_noncompliance",
+     "inspection",
+     "lease",
+     "well_borehole",
+     "platform_structure"
+    ],
+    "obligations": [
+     {
+      "requirement": "Respond to INCs indicating correction within 14 days",
+      "section": "250.130",
+      "kind": "report"
+     },
+     {
+      "requirement": "Retain crane design, inspection, and personnel qualification records",
+      "section": "250.108",
+      "kind": "record"
+     },
+     {
+      "requirement": "Submit welding, burning, and hot tapping plans",
+      "section": "250.109",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Request approval of alternative procedures or departures",
+      "section": "250.141",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Request suspension of operations or production with fee",
+      "section": "250.171",
+      "kind": "approval"
+     },
+     {
+      "requirement": "Report incidents orally immediately, written within 15 days",
+      "section": "250.188",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit hurricane evacuation statistics and damage reports",
+      "section": "250.192",
+      "kind": "report"
+     },
+     {
+      "requirement": "Notify District Manager within 5 workdays of well production",
+      "section": "250.195",
+      "kind": "notification"
+     }
+    ],
+    "annual_burden_hours": 102221,
+    "annual_responses": 22294,
+    "respondents": "Federal OCS oil, gas, and sulfur lessees/operators"
+   },
+   "grounded": {
+    "tables": [
+     "incident_of_noncompliance",
+     "inspection",
+     "lease",
+     "well_borehole",
+     "platform_structure"
+    ]
+   }
+  },
+  {
+   "file": "BSEE_1014-0028_Subpart_G_Well_Operations_Supporting_Statement_2026.docx",
+   "kind": "docx",
+   "pages": null,
+   "chars": 43507,
+   "type": "regulation",
+   "data": {
+    "omb_control_number": "1014-0028",
+    "cfr_reference": "30 CFR 250 Subpart G",
+    "title": "Well Operations and Equipment",
+    "scope": "Drilling, workover, completion, and decommissioning well operations, rig movements, BOP systems, testing, and well records on the OCS.",
+    "governs_tables": [
+     "well_borehole",
+     "inspection"
+    ],
+    "obligations": [
+     {
+      "requirement": "Submit Form BSEE-0144 24 hours before rig movements",
+      "section": "250.712",
+      "kind": "notification"
+     },
+     {
+      "requirement": "Prepare well-control drill plan for each well",
+      "section": "250.710",
+      "kind": "plan"
+     },
+     {
+      "requirement": "Transmit real-time monitoring data onshore during operations",
+      "section": "250.724",
+      "kind": "report"
+     },
+     {
+      "requirement": "Submit ITP verification of BOP and supporting documentation",
+      "section": "250.732",
+      "kind": "report"
+     },
+     {
+      "requirement": "Record BOP pressure tests, actuations, inspections in daily report",
+      "section": "250.737",
+      "kind": "test"
+     },
+     {
+      "requirement": "Maintain BOP maintenance, inspection, repair records per API 53",
+      "section": "250.739",
+      "kind": "record"
+     },
+     {
+      "requirement": "Record casing and liner pressure test results",
+      "section": "250.746",
+      "kind": "record"
+     },
+     {
+      "requirement": "Obtain approval for casing repairs or additional casing",
+      "section": "250.721",
+      "kind": "approval"
+     }
+    ],
+    "annual_burden_hours": 353355,
+    "annual_responses": 150335,
+    "respondents": "Federal OCS oil and gas lessees and operators"
+   },
+   "grounded": {
+    "tables": [
+     "well_borehole",
+     "inspection"
+    ]
+   }
+  },
+  {
+   "file": "EC_338_W_T_Offshore_07-DEC-2025.pdf",
+   "kind": "pdf",
+   "pages": 5,
+   "chars": 14318,
+   "type": "incident_report",
+   "data": {
+    "title": "Dry oil tank corrosion oil leak",
+    "occurred": "2025-12-07",
+    "area_code": "EC",
+    "block_number": "338",
+    "structure_name": "A",
+    "lease_number": "G02063",
+    "event_types": [
+     "Incident >$25K",
+     "Pollution",
+     "Required Muster"
+    ],
+    "operation": "Production",
+    "injuries": null,
+    "cost_usd": 83000,
+    "summary": "Corrosion hole at base of Dry Oil Tank leaked 12.8 bbl oil; 0.4 bbl reached Gulf of America after crew containment.",
+    "sequence": [
+     "Chemical technician smelled hydrocarbons in living quarters, notified PIC",
+     "PIC found 1/4-inch hole near bottom of Dry Oil Tank",
+     "PIC initiated ESD; crew mustered, firewater deluge started",
+     "Crew contained leak with plywood and bags, washed deck to drains",
+     "Diaphragm pump transferred Dry Oil Tank contents to Wet Oil Tank",
+     "Notifications made; estimated 0.4 bbl discharged overboard"
+    ],
+    "causes": [
+     {
+      "cause": "Corrosion-related failure at base of Dry Oil Tank",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Stainless tubing contacting tank shell without isolation barrier",
+      "kind": "root",
+      "theme": "Design or layout"
+     },
+     {
+      "cause": "Salt-rich moisture accumulation at tank bottom",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Corroded containment berm allowed oil to migrate",
+      "kind": "contributing",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "High winds spread oil across multiple deck levels",
+      "kind": "contributing",
+      "theme": "Hazard recognition"
+     }
+    ],
+    "equipment": [
+     "Dry Oil Tank",
+     "Wet Oil Tank",
+     "containment berm/skid",
+     "Sump Tank",
+     "Sump Pump",
+     "diaphragm pump",
+     "firewater pump",
+     "stainless-steel tubing",
+     "booster gas compressor"
+    ],
+    "actions": [
+     "Safety Alert recommended regarding this incident",
+     "Permanently repair tank area with temporary epoxy composite",
+     "Repair or replace corroded deck penetrations before production resumes"
+    ],
+    "incs_issued": [
+     {
+      "code": "G-111",
+      "text": "Failure to maintain equipment in safe condition"
+     }
+    ]
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "21502",
+     "structures": [
+      {
+       "complex_id_num": "21502",
+       "structure_number": "1",
+       "structure_name": "A"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G02063"
+   }
+  },
+  {
+   "file": "EW_910_W_T_09-FEB-2026.pdf",
+   "kind": "pdf",
+   "pages": 5,
+   "chars": 15875,
+   "type": "incident_report",
+   "data": {
+    "title": "Fire at glycol regeneration skid",
+    "occurred": "2026-02-09",
+    "area_code": "EW",
+    "block_number": "910",
+    "structure_name": "A",
+    "lease_number": "G13079",
+    "event_types": [
+     "Fire",
+     "Incident >$25K"
+    ],
+    "operation": "Production",
+    "injuries": 0,
+    "cost_usd": 51917.75,
+    "summary": "Closed lean glycol suction valve after pump swap disrupted circulation; hydrocarbons released near PSV-3201 ignited at reboiler, fire extinguished with firewater.",
+    "sequence": [
+     "Glycol pumps swapped from inboard PBA-3350 to outboard PBA-3340",
+     "Lean glycol suction valve on active pump left closed",
+     "Pressure buildup released hydrocarbons near PSV-3201 discharge",
+     "TSEs melted around 0600, initiating ESD",
+     "PIC located fire and alerted crew",
+     "Crew extinguished fire with firewater hoses in five minutes"
+    ],
+    "causes": [
+     {
+      "cause": "Failure to verify valve lineup after pump changeover",
+      "kind": "root",
+      "theme": "Procedure or verification gap"
+     },
+     {
+      "cause": "No written procedure or checklist for valve lineup verification",
+      "kind": "root",
+      "theme": "Procedure or verification gap"
+     },
+     {
+      "cause": "Missing valve handle hindered visual valve position verification",
+      "kind": "contributing",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Known vapor loading, carryover, entrained hydrocarbons, vent restriction issues",
+      "kind": "contributing",
+      "theme": "Hazard recognition"
+     }
+    ],
+    "equipment": [
+     "glycol regeneration skid",
+     "PBA-3340 Outboard Pump",
+     "PBA-3350 Inboard Pump",
+     "PSV-3201",
+     "Glycol Reboiler (BBC-3200)",
+     "Glycol/Glycol Heat Exchanger (HBG-3310)",
+     "Glycol Hydrocarbon Separator (MBD-3400)",
+     "Glycol Contactor Tower (MAF-3100)",
+     "still-column drip pot",
+     "Temperature Safety Elements"
+    ],
+    "actions": [
+     "Develop operator training on valve lineup and pump changeover",
+     "Install valve handles and identification tags on glycol pump valves",
+     "Reinforce valve alignment verification during glycol pump changeover"
+    ],
+    "incs_issued": []
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "147",
+     "structures": [
+      {
+       "complex_id_num": "147",
+       "structure_number": "1",
+       "structure_name": "A"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G13079"
+   }
+  },
+  {
+   "file": "HI_A_379_W_T_Offshore_04-Sep-2023.pdf",
+   "kind": "pdf",
+   "pages": 4,
+   "chars": 9576,
+   "type": "incident_report",
+   "data": {
+    "title": "Worker overcome in heater treater vessel",
+    "occurred": "2023-09-04",
+    "area_code": "HI",
+    "block_number": "A 379",
+    "structure_name": "B",
+    "lease_number": "G13808",
+    "event_types": [
+     "LTA (>3 days)",
+     "Required evacuation"
+    ],
+    "operation": "Production",
+    "injuries": 1,
+    "cost_usd": null,
+    "summary": "Contractor entered heater treater vessel with only an APR, was overcome by fumes, revived by CPR, and medevaced; lessee under-reported severity.",
+    "sequence": [
+     "Crew pumped fluids from NBK-1070 Heater Treater vessel",
+     "IP entered vessel without SAR, wearing only APR",
+     "IP overcome by fumes, fell face down in sludge",
+     "Supervisors entered without respirators; one overcome",
+     "Construction Supervisor extracted IP with rope",
+     "CPR for 20 minutes revived IP; medevaced to Galveston"
+    ],
+    "causes": [
+     {
+      "cause": "Failure to follow confined space entry plan",
+      "kind": "root",
+      "theme": "Work practice"
+     },
+     {
+      "cause": "No Tri-Gas testing or continuous monitoring",
+      "kind": "root",
+      "theme": "Procedure or verification gap"
+     },
+     {
+      "cause": "Crew member entered vessel without permit",
+      "kind": "root",
+      "theme": "Work practice"
+     },
+     {
+      "cause": "No Hole Watch posted at hatch opening",
+      "kind": "root",
+      "theme": "Supervision or communication"
+     },
+     {
+      "cause": "Stop Work Authority not used",
+      "kind": "root",
+      "theme": "Work practice"
+     },
+     {
+      "cause": "Improper personal protective equipment",
+      "kind": "root",
+      "theme": "Work practice"
+     },
+     {
+      "cause": "Rescue equipment not set up at vessel",
+      "kind": "root",
+      "theme": "Procedure or verification gap"
+     },
+     {
+      "cause": "PIC not trained in confined space entry",
+      "kind": "root",
+      "theme": "Supervision or communication"
+     },
+     {
+      "cause": "No vetting of personnel job qualifications",
+      "kind": "root",
+      "theme": "Supervision or communication"
+     }
+    ],
+    "equipment": [
+     "NBK-1070 Heater Treater Vessel",
+     "Supplied Air Respirator (SAR)",
+     "Air Purifying Respirator (APR)",
+     "Pump"
+    ],
+    "actions": [
+     "Ensure all subcontractors adhere to work plans",
+     "Ensure personnel properly trained before work starts",
+     "Ensure accurate incident reporting, including follow-up reports"
+    ],
+    "incs_issued": [
+     {
+      "code": "G-110",
+      "text": "Failed to perform operations in safe and workmanlike manner"
+     },
+     {
+      "code": "G-132",
+      "text": "Failed to accurately and timely notify district of injury"
+     }
+    ]
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "28002",
+     "structures": [
+      {
+       "complex_id_num": "28002",
+       "structure_number": "1",
+       "structure_name": "B"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G13808"
+   }
+  },
+  {
+   "file": "MP_252_W_T_Offshore_24-AUG-2025.pdf",
+   "kind": "pdf",
+   "pages": 4,
+   "chars": 7924,
+   "type": "incident_report",
+   "data": {
+    "title": "Crane boom collapse onto cradle",
+    "occurred": "2025-08-24",
+    "area_code": "MP",
+    "block_number": "252",
+    "structure_name": "B",
+    "lease_number": "G07824",
+    "event_types": [
+     "Crane",
+     "Incident >$25K"
+    ],
+    "operation": "Production",
+    "injuries": 1,
+    "cost_usd": 400000,
+    "summary": "While lowering an unloaded boom into the cradle, the boom wire rope failed. The boom free-fell and buckled, and windshield glass struck the crane mechanic.",
+    "sequence": [
+     "Load block and wire rope replaced by Phoenix personnel",
+     "Vessel offloading/backloading completed at 1525 hours",
+     "Phoenix crane mechanic took over without documented pre-use inspection",
+     "Boom cable failed; boom free-fell about 3 feet into cradle",
+     "Lattice boom buckled; broken cable shattered cab windshield",
+     "Stop Work Authority initiated; mechanic aided; notifications made"
+    ],
+    "causes": [
+     {
+      "cause": "Inadequate preventative maintenance/inadequate equipment repair",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Inadequate equipment testing/calibration/inspection",
+      "kind": "contributing",
+      "theme": "Procedure or verification gap"
+     },
+     {
+      "cause": "Sharp object likely contacted wire rope, e.g., jumping sheave",
+      "kind": "contributing",
+      "theme": "Equipment integrity"
+     }
+    ],
+    "equipment": [
+     "American Aero OM-450B-100 crane boom",
+     "platform crane",
+     "wire rope",
+     "load block",
+     "boom cradle",
+     "crane cab windshield"
+    ],
+    "actions": [
+     "Consider issuing a safety alert regarding the incident"
+    ],
+    "incs_issued": []
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "23839",
+     "structures": [
+      {
+       "complex_id_num": "23839",
+       "structure_number": "2",
+       "structure_name": "B"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": null
+   }
+  },
+  {
+   "file": "SS_80_W_T_07-Mar-2025.pdf",
+   "kind": "pdf",
+   "pages": 5,
+   "chars": 15302,
+   "type": "incident_report",
+   "data": {
+    "title": "Pipeline pump backfire flash fire",
+    "occurred": "2025-03-07",
+    "area_code": "SS",
+    "block_number": "80",
+    "structure_name": "A",
+    "lease_number": "G05537",
+    "event_types": [
+     "Fire",
+     "Injury",
+     "Required evacuation"
+    ],
+    "operation": "Production",
+    "injuries": 2,
+    "cost_usd": null,
+    "summary": "Pipeline Pump #2 backfired during startup, igniting fuel gas leaking from a loose starter exhaust fitting; flash fire burned two workers, who were evacuated.",
+    "sequence": [
+     "Mechanic and Electrician attempted to start Pipeline Pump #2",
+     "Electrician opened start valve supplying fuel gas to starter",
+     "Gas leaked from loose vent exhaust fitting and accumulated",
+     "Engine backfired, igniting gas into flash fire",
+     "Witness had facility shut-in and extinguished remaining flame",
+     "Both injured workers evacuated by helicopter to burn unit"
+    ],
+    "causes": [
+     {
+      "cause": "Loose fitting on starter vent exhaust hose leaked fuel gas",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Inadequate equipment maintenance; fittings not periodically tightened",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Personnel unaware of loose fitting and backfire hazards",
+      "kind": "root",
+      "theme": "Hazard recognition"
+     },
+     {
+      "cause": "Inadequate hazard analysis of gas accumulation near backfire",
+      "kind": "root",
+      "theme": "Hazard recognition"
+     },
+     {
+      "cause": "No routine pre-job checks of starter gas fittings",
+      "kind": "root",
+      "theme": "Procedure or verification gap"
+     },
+     {
+      "cause": "Supervision did not ensure proper PPE; no gloves worn",
+      "kind": "contributing",
+      "theme": "Supervision or communication"
+     },
+     {
+      "cause": "Strong south wind pushed flames into worker",
+      "kind": "contributing",
+      "theme": "Hazard recognition"
+     }
+    ],
+    "equipment": [
+     "Pipeline Pump #2- PAX-360",
+     "pneumatic starter",
+     "start valve",
+     "vent exhaust flexible hose",
+     "fuel gas inlet flexible hose",
+     "air breather/air intake hose",
+     "magneto",
+     "wheeled fire extinguisher"
+    ],
+    "actions": [
+     "Share findings at April Field Lead Meeting",
+     "Audit gas-operated equipment; replace flexible hoses with hard piping",
+     "Begin routine checks on starter gas fittings",
+     "Stress wearing all required PPE",
+     "Issue safety alert on inspecting equipment before startup",
+     "Vent starter exhaust gas to a safe location",
+     "Review gas engine startup procedures to include installation checks",
+     "Use gas detectors during gas engine startups",
+     "Mandatory checks of starter exhaust piping installation"
+    ],
+    "incs_issued": []
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "23548",
+     "structures": [
+      {
+       "complex_id_num": "23548",
+       "structure_number": "1",
+       "structure_name": "A"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": null
+   }
+  },
+  {
+   "file": "W_T_7Mar2026_GB_783_Redacted.pdf",
+   "kind": "pdf",
+   "pages": 4,
+   "chars": 8383,
+   "type": "incident_report",
+   "data": {
+    "title": "Wireline supervisor head injury from fall",
+    "occurred": "2026-03-07",
+    "area_code": "GB",
+    "block_number": "783",
+    "structure_name": "A (Magnolia)",
+    "lease_number": "G11573",
+    "event_types": [
+     "Required evacuation",
+     "LTA (>3 days)",
+     "Slip/trip/fall"
+    ],
+    "operation": "Workover",
+    "injuries": 1,
+    "cost_usd": null,
+    "summary": "Accu-Line supervisor fell stepping off wireline ram preventor onto deck flange, wedging head between pipe flanges; skull fracture, evacuated next morning.",
+    "sequence": [
+     "Crane lifted wireline ram preventor off CTU BOP onto deck",
+     "Preventor placed near flanges protruding twelve inches above deck",
+     "IP climbed preventor frame to disconnect crane hook",
+     "IP stepped onto pipe flange, lost footing, struck head",
+     "IP unconscious briefly, monitored overnight by medic",
+     "IP flown to shore, diagnosed with skull fracture"
+    ],
+    "causes": [
+     {
+      "cause": "IP not aware of hazards climbing preventor",
+      "kind": "root",
+      "theme": "Hazard recognition"
+     },
+     {
+      "cause": "Inadequate JSEA hazard analysis; no step ladder identified",
+      "kind": "root",
+      "theme": "Hazard recognition"
+     },
+     {
+      "cause": "Designated signal man and crane communications not implemented",
+      "kind": "root",
+      "theme": "Supervision or communication"
+     }
+    ],
+    "equipment": [
+     "wireline ram preventor valve",
+     "coil tubing unit (CTU) blow out preventor (BOP)",
+     "connection lift cap",
+     "crane",
+     "pipe flanges",
+     "D-ring"
+    ],
+    "actions": [],
+    "incs_issued": [
+     {
+      "code": "G-110",
+      "text": "Failure to conduct well operations safely and workmanlike"
+     }
+    ]
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "1218",
+     "structures": [
+      {
+       "complex_id_num": "1218",
+       "structure_number": "1",
+       "structure_name": "A (Magnolia)"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G11573"
+   }
+  },
+  {
+   "file": "W_T_HI_A_379-B_2010_Report_21-Feb-2024.pdf",
+   "kind": "pdf",
+   "pages": 4,
+   "chars": 8962,
+   "type": "incident_report",
+   "data": {
+    "title": "Grinding sparks ignite chemical storage fire",
+    "occurred": "2024-02-21",
+    "area_code": "HI",
+    "block_number": "A 379",
+    "structure_name": "B",
+    "lease_number": "G13808",
+    "event_types": [
+     "Fire"
+    ],
+    "operation": "Production",
+    "injuries": null,
+    "cost_usd": 5500,
+    "summary": "Sparks from deck grinding passed through fire blankets, igniting a chemical/methanol storage area; fire extinguished, facility shut in via ESD.",
+    "sequence": [
+     "M/V Melissa directed to return to port around 1100",
+     "Crew grinding fresh welds while replacing corroded deck plating",
+     "Sparks passed through two fire blanket layers into chemical storage",
+     "Firewatch alerted crew; work stopped, alarm sounded, ESD initiated",
+     "Fire extinguished with extinguishers and three firewater hose reels",
+     "BSEE ordered platform kept offline until cause determined"
+    ],
+    "causes": [
+     {
+      "cause": "Hazardous workspace; chemical tote tanks not moved elsewhere",
+      "kind": "root",
+      "theme": "Design or layout"
+     },
+     {
+      "cause": "Crew did not follow JSA to remove flammables",
+      "kind": "root",
+      "theme": "Work practice"
+     },
+     {
+      "cause": "Inadequate pre-job safety meeting; site leadership failure",
+      "kind": "root",
+      "theme": "Supervision or communication"
+     },
+     {
+      "cause": "Grinder sparks ignited nearby hydrocarbons",
+      "kind": "root",
+      "theme": "Hazard recognition"
+     },
+     {
+      "cause": "Helicopter landing winds likely carried sparks",
+      "kind": "contributing",
+      "theme": "Hazard recognition"
+     },
+     {
+      "cause": "Welding plan contradicts Hot Work Checklist and CFR",
+      "kind": "contributing",
+      "theme": "Procedure or verification gap"
+     }
+    ],
+    "equipment": [
+     "electric grinder",
+     "fire blanket barriers",
+     "poly stock tanks",
+     "CLX electrical cable",
+     "125-pound ABC wheeled fire extinguisher",
+     "30 # fire extinguishers",
+     "firewater hose reels"
+    ],
+    "actions": [
+     "Welding and burning plans should state CFR must be followed"
+    ],
+    "incs_issued": []
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "28002",
+     "structures": [
+      {
+       "complex_id_num": "28002",
+       "structure_number": "1",
+       "structure_name": "B"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G13808"
+   }
+  },
+  {
+   "file": "mp-283-wt-offshore-08-may-2021.pdf",
+   "kind": "pdf",
+   "pages": 3,
+   "chars": 5205,
+   "type": "incident_report",
+   "data": {
+    "title": "Dolly handle struck mechanic's foot",
+    "occurred": "2021-05-08",
+    "area_code": "MP",
+    "block_number": "283",
+    "structure_name": "A",
+    "lease_number": "G13662",
+    "event_types": [
+     "Injury",
+     "Other lifting",
+     "Required evacuation",
+     "Restricted work >3 days"
+    ],
+    "operation": "Production",
+    "injuries": 1,
+    "cost_usd": null,
+    "summary": "Crate slid off hand dolly at a step-up; dolly handle struck mechanic's right foot, causing contusion and restricted work over 3 days.",
+    "sequence": [
+     "Mechanic and electrician moved 100-pound crate with hand dolly",
+     "Crate could not balance; one end supported by second person",
+     "Encountered 4-inch step-up near cargo box opening",
+     "Crate slid off dolly; handle struck mechanic's right foot",
+     "Cold pack applied; IP evacuated onshore by helicopter",
+     "Physician found contusion; placed on light duty over 3 days"
+    ],
+    "causes": [
+     {
+      "cause": "Hand dolly lacked securing strap to secure load",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "No JSA performed; risk assessment not documented",
+      "kind": "contributing",
+      "theme": "Procedure or verification gap"
+     }
+    ],
+    "equipment": [
+     "hand dolly",
+     "crate",
+     "cargo box",
+     "deck grating"
+    ],
+    "actions": [],
+    "incs_issued": []
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "408",
+     "structures": [
+      {
+       "complex_id_num": "408",
+       "structure_number": "1",
+       "structure_name": "A"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G13662"
+   }
+  },
+  {
+   "file": "ss-233-b-w-t-offshore-26-sep-2012.pdf",
+   "kind": "pdf",
+   "pages": 7,
+   "chars": 8725,
+   "type": "incident_report",
+   "data": {
+    "title": "Heater treater oil leak fire",
+    "occurred": "2012-09-26",
+    "area_code": "SS",
+    "block_number": "233",
+    "structure_name": "B",
+    "lease_number": "G01528",
+    "event_types": [
+     "Fire",
+     "Pollution",
+     "Injury",
+     "Evacuation",
+     "Incident >$25K"
+    ],
+    "operation": "Production",
+    "injuries": 1,
+    "cost_usd": 1800000,
+    "summary": "Anode failure on vertical heater treater released oil that ignited; platform evacuated, operator slightly injured, 69 gallons spilled, $1.8M damage.",
+    "sequence": [
+     "Lead Operator noticed oil sheen and spray from heater treater",
+     "He initiated platform ESD and called for help",
+     "Slipped on stairs, receiving minor lacerations",
+     "Escaping oil ignited; crew fought fire unsuccessfully",
+     "All personnel evacuated by helicopter at 1015 hours",
+     "Vessels sprayed water; residual fire extinguished at 1415 hours"
+    ],
+    "causes": [
+     {
+      "cause": "Anode failure at mounting head caused oil leak",
+      "kind": "root",
+      "theme": "Equipment integrity"
+     },
+     {
+      "cause": "Ignition likely from fire tube or compressor exhaust",
+      "kind": "root",
+      "theme": "Design or layout"
+     },
+     {
+      "cause": "Sump tank overloaded with oil and firewater",
+      "kind": "root",
+      "theme": "Design or layout"
+     },
+     {
+      "cause": "Possible broken anode head",
+      "kind": "contributing",
+      "theme": "Equipment integrity"
+     }
+    ],
+    "equipment": [
+     "Vertical Heater Treater (NBK 0200)",
+     "Gas Compressor (CZZ 0800)",
+     "Sump Tank (ABH 6130)",
+     "Victaulic anode couplings",
+     "Emergency Shutdown (ESD) System",
+     "Handheld hose stations"
+    ],
+    "actions": [
+     "Discontinue Red Head anodes with Victaulic couplings",
+     "Remove all external anodes; weld blind caps on nozzles",
+     "API 510 inspector to inspect vessel",
+     "Use ASME coded welders for caps",
+     "Hydro-test vessel before returning to service"
+    ],
+    "incs_issued": []
+   },
+   "grounded": {
+    "facility": {
+     "complex_id_num": "22529",
+     "structures": [
+      {
+       "complex_id_num": "22529",
+       "structure_number": "1",
+       "structure_name": "B"
+      }
+     ],
+     "match": "structure"
+    },
+    "lease": "G01528"
+   }
+  }
+ ],
+ "themes": [
+  "Procedure or verification gap",
+  "Equipment integrity",
+  "Hazard recognition",
+  "Supervision or communication",
+  "Design or layout",
+  "Work practice"
+ ]
+}

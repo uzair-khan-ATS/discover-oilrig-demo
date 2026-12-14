@@ -1,0 +1,244 @@
+{
+  "summary": "Across object types, the biggest time losses are concentrated in a few very long, often single, transitions rather than being spread evenly: plan_site, lease, pipeline_segment, platform_structure, and well_borehole each have one or two transitions that account for 70-98% of all waiting time, frequently measured in years. Separately, inspection and incident-of-noncompliance activities show heavy, sometimes extreme rework (up to hundreds or thousands of repeats per case) for mms_company, operator, id, and structure_name, and many cases (24-72% in several object types) end at non-standard activities instead of the expected final step, indicating frequent cancellations, abandonments, or process detours. Fixing the handful of dominant long-wait transitions and curbing uncontrolled rework/inspection loops would address the majority of delay and process instability shown in the metrics.",
+  "bottlenecks": [
+    {
+      "id": "B1",
+      "object_type": "plan_site",
+      "where": "plan_site.plan_fnl_actn_dt -> plan_site.site_cancel_dt",
+      "finding": "This single transition accounts for 72.7% of all waiting time in plan_site cases (median 75,864h \u2248 3,161 days, mean 84,484h), and 30.8% of cases (937/3038) end in cancellation (site_cancel_dt) or another non-standard activity rather than the typical plan_fnl_actn_dt ending.",
+      "impact": "high",
+      "metric_ids": [
+        "M240",
+        "M255",
+        "M239"
+      ]
+    },
+    {
+      "id": "B2",
+      "object_type": "lease",
+      "where": "well_borehole.total_depth_date -> plan_site.plan_sub_recv_dt and -> well_borehole.well_spud_date",
+      "finding": "The two largest wait contributors in lease cases are total_depth_date->plan_sub_recv_dt (20.8% of wait, median 8,088h/337 days) and total_depth_date->well_spud_date (17.1% of wait, median 336h but mean 5,487h indicating a long tail). 72.4% of leases (197/272) end other than at monthly_production.production_date, mostly via site_cancel_dt or structure_removal, showing many leases are abandoned rather than reaching production.",
+      "impact": "high",
+      "metric_ids": [
+        "M138",
+        "M139",
+        "M153",
+        "M137"
+      ]
+    },
+    {
+      "id": "B3",
+      "object_type": "pipeline_segment",
+      "where": "pipeline_segment.init_hs_dt -> pipeline_segment.aban_aprv_dt",
+      "finding": "This transition alone is 48.9% of all wait time for pipeline_segment cases, with a median wait of 138,312h (~5,763 days) and mean 174,022h. Combined with init_hs_dt->ppl_const_date (15.6% share, median 88,416h), over 64% of wait time sits in two very long gaps before approval/construction decisions.",
+      "impact": "high",
+      "metric_ids": [
+        "M221",
+        "M222",
+        "M220"
+      ]
+    },
+    {
+      "id": "B4",
+      "object_type": "platform_structure",
+      "where": "platform_structure.install_date -> platform_structure.removal_date",
+      "finding": "This single transition is 98.3% of all wait time for platform_structure cases, with a median wait of 202,800h (~8,450 days / 23 years) and mean 222,156h, dwarfing the rest of the process.",
+      "impact": "high",
+      "metric_ids": [
+        "M277",
+        "M276"
+      ]
+    },
+    {
+      "id": "B5",
+      "object_type": "mms_company / operator / id",
+      "where": "inspection.insp_end_date -> inspection.insp_end_date (self-loop)",
+      "finding": "Inspection activities repeat heavily and dominate wait time: 84.0% of wait for mms_company (count 2,990, median 192h), 81.1% for id (count 1,724, median 7,224h \u2248 301 days), and 56.3% for operator (count 1,919, median 24h but very high max rework of 12,666 repeats in one case). This indicates repeated/duplicate inspection cycles rather than productive wait.",
+      "impact": "high",
+      "metric_ids": [
+        "M157",
+        "M110",
+        "M185",
+        "M167",
+        "M120",
+        "M195"
+      ]
+    },
+    {
+      "id": "B6",
+      "object_type": "well_borehole",
+      "where": "well_borehole.total_depth_date -> monthly_production.production_date",
+      "finding": "This transition is 93.0% of all wait time for well_borehole cases, with median 236,652h (~9,860 days) and mean 259,613h. Additionally 24.2% of cases (600/2478) end other than at total_depth_date, mostly jumping straight to monthly_production.production_date, suggesting inconsistent or skipped intermediate steps.",
+      "impact": "high",
+      "metric_ids": [
+        "M316",
+        "M322",
+        "M315"
+      ]
+    },
+    {
+      "id": "B7",
+      "object_type": "structure_name",
+      "where": "incident_of_noncompliance (#C/#W/#S cycle)",
+      "finding": "Rework is extreme and nearly universal: inc_issue_date#W repeats in 100% of cases (max 988 times in one case), inc_issue_date#C in 93.8%, insp_date#C/#W in 93.8% each. Wait time is spread across many C/W/S transitions (e.g. inc_issue_date#C->inc_issue_date#W 18.2% of wait, inc_issue_date#C->insp_date#C 14.6%), indicating a churning compliance-inspection loop rather than linear progress.",
+      "impact": "medium",
+      "metric_ids": [
+        "M293",
+        "M294",
+        "M295",
+        "M296",
+        "M283",
+        "M284",
+        "M285"
+      ]
+    },
+    {
+      "id": "B8",
+      "object_type": "company_name",
+      "where": "incident_of_noncompliance.inc_issue_date#C -> insp_date#W (and related C/W transitions)",
+      "finding": "42.1% of cases (8/19) end in an activity other than the typical inc_issue_date#C ending, and wait time is fragmented across 9 different transitions with no single dominant cause (largest only 15% share), suggesting an unstable, non-standard process with many partial paths (19 distinct variants for only 19 cases, 0% repeat top path share above 5.3%).",
+      "impact": "medium",
+      "metric_ids": [
+        "M52",
+        "M37",
+        "M53"
+      ]
+    },
+    {
+      "id": "B9",
+      "object_type": "plan_site / id / lease / structure_name",
+      "where": "various case_duration percentiles",
+      "finding": "Slow cases (top 10%) have drastically more events than typical cases, e.g. plan_site slow cases average 13.67 events vs 2.26 for others (6x), lease 467 vs 99.14 (4.7x), structure_name 2,140.5 vs 149.64 (14x), company_name 1,287.5 vs 99.12 (13x) \u2014 showing that the slowest cases are driven by excessive repeated activity, not just longer single steps.",
+      "impact": "medium",
+      "metric_ids": [
+        "M257",
+        "M155",
+        "M300",
+        "M54"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Investigate why plan_site cases wait a median of ~3,161 days between plan_fnl_actn_dt and site_cancel_dt; set an SLA/trigger to review stalled plans well before cancellation and automate cancellation notices to cut dead time.",
+      "addresses": [
+        "B1"
+      ],
+      "expected_effect": "Reduce the median wait on plan_fnl_actn_dt->site_cancel_dt (M240) and shrink the 30.8% non-standard-ending share (M255).",
+      "metric_ids": [
+        "M240",
+        "M255"
+      ]
+    },
+    {
+      "action": "Add a checkpoint after well_borehole.total_depth_date to decide/route leases faster toward plan submission or well spud, instead of leaving them idle for months; flag leases inactive beyond the median wait for review.",
+      "addresses": [
+        "B2"
+      ],
+      "expected_effect": "Cut the median wait on total_depth_date->plan_sub_recv_dt (M138) and total_depth_date->well_spud_date (M139), lowering overall lease case duration (M137).",
+      "metric_ids": [
+        "M138",
+        "M139",
+        "M137"
+      ]
+    },
+    {
+      "action": "Streamline the pipeline abandonment-approval workflow: pre-stage aban_aprv_dt and ppl_const_date decisions so they don't wait on init_hs_dt for years; introduce periodic status reviews.",
+      "addresses": [
+        "B3"
+      ],
+      "expected_effect": "Reduce median wait on init_hs_dt->aban_aprv_dt (M221) and init_hs_dt->ppl_const_date (M222), shortening pipeline_segment case durations (M220).",
+      "metric_ids": [
+        "M221",
+        "M222"
+      ]
+    },
+    {
+      "action": "Review platform_structure lifecycle policy: confirm whether the multi-decade gap between install_date and removal_date is expected (long-lived assets) or whether removal decisions are being delayed unnecessarily; if the latter, add periodic structure-status reviews.",
+      "addresses": [
+        "B4"
+      ],
+      "expected_effect": "Reduce median wait on install_date->removal_date (M277), the dominant driver of platform_structure case duration (M276).",
+      "metric_ids": [
+        "M277",
+        "M276"
+      ]
+    },
+    {
+      "action": "Audit and deduplicate repeated inspection.insp_end_date events for mms_company, operator, and id object types; investigate why inspections recur (same inspection re-logged vs genuine re-inspection) and consolidate logging.",
+      "addresses": [
+        "B5"
+      ],
+      "expected_effect": "Lower the share of total wait tied to the insp_end_date self-loop (M157, M110, M185) and reduce rework counts (M167, M120, M195).",
+      "metric_ids": [
+        "M157",
+        "M110",
+        "M185",
+        "M167",
+        "M120",
+        "M195"
+      ]
+    },
+    {
+      "action": "Enforce a stricter workflow from total_depth_date to monthly_production.production_date for well_borehole, with required intermediate milestones, to avoid the 93% wait concentration and 24.2% of cases skipping straight to production.",
+      "addresses": [
+        "B6"
+      ],
+      "expected_effect": "Reduce median wait on total_depth_date->production_date (M316) and reduce the share of cases bypassing the typical ending (M322).",
+      "metric_ids": [
+        "M316",
+        "M322"
+      ]
+    },
+    {
+      "action": "Redesign the structure_name incident-inspection cycle to cap allowed re-issues/re-inspections (currently up to 988 repeats per case) and require root-cause closure before reopening inc_issue_date#C/#W.",
+      "addresses": [
+        "B7"
+      ],
+      "expected_effect": "Cut rework share for inc_issue_date#W/#C and insp_date#C/#W (M293-M296) and reduce the wait fragmented across C/W transitions (M283-M285).",
+      "metric_ids": [
+        "M293",
+        "M294",
+        "M295",
+        "M296",
+        "M283"
+      ]
+    },
+    {
+      "action": "Standardize the company_name compliance path by defining a canonical sequence and closing conditions for inc_issue_date#C, so fewer cases end in ad hoc states.",
+      "addresses": [
+        "B8"
+      ],
+      "expected_effect": "Reduce the 42.1% non-standard-ending share (M52) and consolidate the fragmented transition wait shares (M37).",
+      "metric_ids": [
+        "M52",
+        "M37"
+      ]
+    },
+    {
+      "action": "Target the top-10%-slowest cases specifically for event-count review (plan_site, lease, structure_name, company_name) since they have 5-14x more events than typical cases, pointing to repeated/duplicate activity rather than genuinely longer single steps; apply loop-detection rules to flag these early.",
+      "addresses": [
+        "B9"
+      ],
+      "expected_effect": "Lower mean_events_slow relative to mean_events_others (M257, M155, M300, M54), shrinking p90 case duration.",
+      "metric_ids": [
+        "M257",
+        "M155",
+        "M300",
+        "M54"
+      ]
+    }
+  ],
+  "dropped": [],
+  "metrics": 324,
+  "llm_calls": [
+    {
+      "ok": true,
+      "latency_s": 43.544,
+      "prompt_chars": 344852
+    }
+  ],
+  "error": null,
+  "model": "bedrock:arn:aws:bedrock:us-west-2:652765021279:application-inference-profile/rxjs43wud2cm",
+  "seconds": 48.129
+}

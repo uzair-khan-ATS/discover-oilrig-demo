@@ -1,0 +1,2987 @@
+{
+  "schema_definition": {
+    "ddl": "CREATE TABLE public.incident_of_noncompliance (inc_record_id INT NOT NULL, id_number TEXT, inc_number TEXT, inc_enfrc_code TEXT, structure_number TEXT, structure_name TEXT, mms_company_num TEXT, company_name TEXT, inc_issue_date DATE, insp_date DATE, CONSTRAINT incident_of_noncompliance_pkey PRIMARY KEY (inc_record_id));\nCREATE TABLE public.inspection (inspection_record_id INT NOT NULL, insp_end_date DATE, bus_asc_name TEXT, id_number TEXT, inccount DOUBLE, mms_company_num TEXT, CONSTRAINT inspection_pkey PRIMARY KEY (inspection_record_id));\nCREATE TABLE public.lease (lease_number TEXT NOT NULL, lease_status_cd TEXT, CONSTRAINT lease_pkey PRIMARY KEY (lease_number));\nCREATE TABLE public.monthly_production (lease_number TEXT, completion_name TEXT, production_date DATE, days_on_prod DOUBLE, product_code TEXT, monthly_oil_volume DOUBLE, monthly_gas_volume DOUBLE, monthly_water_volume DOUBLE, api_well_number TEXT, well_status_code TEXT, area_block_bottom_area_bottom_block TEXT, operator_num TEXT, operator_name TEXT, field_name_code TEXT, injection_volume DOUBLE, production_interval_code TEXT, first_production_date DATE, unit_agreement_number TEXT, unit_aloc_suffix TEXT);\nCREATE TABLE public.pipeline_segment (segment_num TEXT NOT NULL, seg_length DOUBLE, orig_id_name TEXT, orig_ar_code TEXT, orig_blk_num TEXT, orig_lse_num TEXT, dest_id_name TEXT, dest_ar_code TEXT, dest_blk_num TEXT, dest_lse_num TEXT, aban_aprv_dt DATE, aban_date DATE, approved_date DATE, auth_code TEXT, bd_ppl_sdv_fl TEXT, bur_dsgn_fl TEXT, cat_life_tm TEXT, dep_flag TEXT, ppl_const_date DATE, lk_detec_fl TEXT, last_rev_date DATE, init_hs_dt DATE, fed_st_lgth DOUBLE, status_code TEXT, ppl_size_code TEXT, row_number TEXT, recv_maop_prss DOUBLE, recv_seg_num TEXT, prpsl_con_dt DATE, prod_code TEXT, sys_desig_code TEXT, row_permittee_code TEXT, facil_operator TEXT, min_wtr_dpth DOUBLE, max_wtr_dpth DOUBLE, prot_number TEXT, maop_prss DOUBLE, cathodic_code TEXT, bidir_flag TEXT, bd_ppl_fsv_fl TEXT, aprv_code TEXT, aban_type TEXT, CONSTRAINT pipeline_segment_pkey PRIMARY KEY (segment_num));\nCREATE TABLE public.plan_site (plan_site_id INT NOT NULL, plan_ctrl_cd TEXT, plan_ctrl_num TEXT, plan_site_type TEXT, plan_site_name TEXT, site_cancel_dt DATE, plan_fnl_actn_cd TEXT, plan_fnl_actn_dt DATE, surf_e_w_dist TEXT, surf_e_w_code TEXT, surf_n_s_dist TEXT, surf_n_s_code TEXT, surf_area_code TEXT, surf_block_num TEXT, surf_prot_num TEXT, surf_lease_num TEXT, surf_proj_zone TEXT, surf_x_coord_loc DOUBLE, surf_y_coord_loc DOUBLE, surf_latitude DOUBLE, surf_longitude DOUBLE, botm_lease_num TEXT, botm_area_code TEXT, botm_block_num TEXT, water_depth DOUBLE, plan_type_code TEXT, plan_sub_recv_dt DATE, CONSTRAINT plan_site_pkey PRIMARY KEY (plan_site_id));\nCREATE TABLE public.platform_application (application_received_date DATE, platform_application_number TEXT, bus_asc_name TEXT, mms_company_num TEXT, temporary_structure_flag TEXT, platform_expiration_date DATE, surface_lease_number TEXT, area_code TEXT, block_number TEXT, structure_name TEXT, surface_n_s_distance DOUBLE, surface_n_s_code TEXT, surface_e_w_distance DOUBLE, surface_e_w_code TEXT, water_depth DOUBLE, platform_approved_date DATE, pvp_flag TEXT);\nCREATE TABLE public.platform_structure (area_code TEXT, block_number TEXT, field_name_code TEXT, structure_name TEXT, structure_number TEXT NOT NULL, struc_type_code TEXT, bus_asc_name TEXT, complex_id_num TEXT NOT NULL, maj_struc_flag TEXT, install_date DATE, removal_date DATE, district_code TEXT, heliport_flag TEXT, lease_number TEXT, water_depth DOUBLE, latitude DOUBLE, longitude DOUBLE, nad_year_cd TEXT, proj_code TEXT, ptfrm_x_location DOUBLE, ptfrm_y_location DOUBLE, surf_n_s_dist TEXT, surf_n_s_code TEXT, surf_e_w_dist TEXT, surf_e_w_code TEXT, attended_8_hr_fl TEXT, manned_24_hr_fl TEXT, ste_clrnce_date DATE, CONSTRAINT platform_structure_pkey PRIMARY KEY (complex_id_num, structure_number));\nCREATE TABLE public.structure_removal (bus_asc_name TEXT, mms_company_num TEXT, application_number TEXT, received_date DATE, final_action_date DATE, removal_date DATE, site_clearance_date DATE, submittal_type TEXT, lease_number TEXT, area_code TEXT, block_number TEXT, structure_name TEXT, proposed_removal_date TEXT, proposed_removal_method TEXT, district_code TEXT, complex_id_number TEXT, structure_number TEXT, water_depth DOUBLE);\nCREATE TABLE public.well_borehole (api_well_number TEXT NOT NULL, well_name TEXT, well_name_suffix TEXT, botm_lease_number TEXT, botm_area_code TEXT, botm_block_number TEXT, company_name TEXT, well_spud_date DATE, bh_total_md DOUBLE, well_bore_tvd DOUBLE, well_td_ss DOUBLE, rkb_elevation DOUBLE, well_bp_st_kickoff_md DOUBLE, total_depth_date DATE, borehole_stat_dt DATE, well_type_code TEXT, borehole_stat_cd TEXT, casing_cut_code TEXT, water_depth DOUBLE, undwtr_comp_stub TEXT, surf_lease_number TEXT, surf_latitude DOUBLE, surf_longitude DOUBLE, botm_latitude DOUBLE, botm_longitude DOUBLE, region_code TEXT, CONSTRAINT well_borehole_pkey PRIMARY KEY (api_well_number));",
+    "source": "user_provided"
+  },
+  "rule_set": {
+    "rules": [
+      {
+        "id": "1",
+        "text": "A plan site's final action date happens before the related platform application's received date.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "plan_site",
+            "platform_application"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "platform_application.application_received_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "2",
+        "text": "A well's total depth date usually happens before the plan site's cancellation date for the same lease.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "plan_site",
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.total_depth_date",
+            "plan_site.site_cancel_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9467,
+          "confidence": 0.9467,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "3",
+        "text": "A well's total depth date usually happens before the related platform application's received date.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "platform_application",
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.total_depth_date",
+            "platform_application.application_received_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9677,
+          "confidence": 0.9677,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "4",
+        "text": "A plan site's cancellation date happens before monthly production for the same lease.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "monthly_production",
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.site_cancel_dt",
+            "monthly_production.production_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "5",
+        "text": "A platform structure's install date usually happens before the plan site's cancellation date for the same lease.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "plan_site",
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.install_date",
+            "plan_site.site_cancel_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9474,
+          "confidence": 0.9474,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "6",
+        "text": "A platform application's received date happens before its approved date.",
+        "expression": "\"application_received_date\" IS NULL OR \"platform_approved_date\" IS NULL OR CAST(\"application_received_date\" AS DATE) <= CAST(\"platform_approved_date\" AS DATE)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.application_received_date",
+            "platform_application.platform_approved_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "7",
+        "text": "Every mms_company has at least one inspection with an inspection end date recorded.",
+        "expression": "\"insp_end_date\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "inspection"
+          ],
+          "columns": [
+            "inspection.insp_end_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9993,
+          "confidence": 1.0,
+          "violations": 6,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "8",
+        "text": "A pipeline_segment is approved before its in-house initiation (init_hs_dt), when both dates are recorded.",
+        "expression": "\"approved_date\" IS NULL OR \"init_hs_dt\" IS NULL OR CAST(\"approved_date\" AS DATE) <= CAST(\"init_hs_dt\" AS DATE)",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.approved_date",
+            "pipeline_segment.init_hs_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9212,
+          "confidence": 0.9026,
+          "violations": 41,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "9",
+        "text": "A pipeline_segment's in-house initiation (init_hs_dt) happens before its construction date (ppl_const_date), when both are recorded.",
+        "expression": "\"init_hs_dt\" IS NULL OR \"ppl_const_date\" IS NULL OR CAST(\"init_hs_dt\" AS DATE) <= CAST(\"ppl_const_date\" AS DATE)",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.init_hs_dt",
+            "pipeline_segment.ppl_const_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9981,
+          "confidence": 0.9895,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "10",
+        "text": "A pipeline_segment's abandonment approval (aban_aprv_dt) happens before its abandonment date (aban_date), when both are recorded.",
+        "expression": "\"aban_aprv_dt\" IS NULL OR \"aban_date\" IS NULL OR CAST(\"aban_aprv_dt\" AS DATE) <= CAST(\"aban_date\" AS DATE)",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.aban_aprv_dt",
+            "pipeline_segment.aban_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9712,
+          "confidence": 0.9438,
+          "violations": 15,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "11",
+        "text": "A pipeline_segment's construction date (ppl_const_date) happens before its abandonment approval (aban_aprv_dt), when both are recorded.",
+        "expression": "\"ppl_const_date\" IS NULL OR \"aban_aprv_dt\" IS NULL OR CAST(\"ppl_const_date\" AS DATE) <= CAST(\"aban_aprv_dt\" AS DATE)",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.ppl_const_date",
+            "pipeline_segment.aban_aprv_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.9981,
+          "confidence": 0.9833,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "12",
+        "text": "Most pipeline_segments have an approved_date recorded.",
+        "expression": "\"approved_date\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.approved_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9462,
+          "confidence": 0.9609,
+          "violations": 28,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "13",
+        "text": "A pipeline_segment's abandonment date does not typically occur immediately as the very next recorded event after its approval date.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.approved_date",
+            "pipeline_segment.aban_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9878,
+          "confidence": 0.9878,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "14",
+        "text": "A pipeline_segment's below-ground pipeline fresh-service flag (bd_ppl_fsv_fl) determines, and is determined by, its leak detection flag (lk_detec_fl).",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"bd_ppl_fsv_fl\" = b.\"bd_ppl_fsv_fl\" WHERE a.\"lk_detec_fl\" <> b.\"lk_detec_fl\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.bd_ppl_fsv_fl",
+            "pipeline_segment.lk_detec_fl"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "15",
+        "text": "A pipeline_segment's row number determines its ROW permittee code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"row_number\" = b.\"row_number\" WHERE a.\"row_permittee_code\" <> b.\"row_permittee_code\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.row_number",
+            "pipeline_segment.row_permittee_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9942,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "16",
+        "text": "A pipeline_segment's row number determines its facility operator.",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"row_number\" = b.\"row_number\" WHERE a.\"facil_operator\" <> b.\"facil_operator\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.row_number",
+            "pipeline_segment.facil_operator"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9854,
+          "confidence": 0.9904,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "17",
+        "text": "A pipeline_segment's federal/state length (fed_st_lgth) equals its segment length (seg_length).",
+        "expression": "NOT EXISTS (SELECT \"fed_st_lgth\" FROM \"pipeline_segment\" WHERE \"fed_st_lgth\" IS NOT NULL GROUP BY \"fed_st_lgth\" HAVING COUNT(DISTINCT \"seg_length\") > 1)",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.fed_st_lgth",
+            "pipeline_segment.seg_length"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9816,
+          "confidence": 0.9385,
+          "violations": 7,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "18",
+        "text": "Each destination lease number corresponds to exactly one destination block number, and each destination block number corresponds to exactly one destination lease number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"dest_lse_num\" = b.\"dest_lse_num\" AND a.\"dest_blk_num\" <> b.\"dest_blk_num\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.dest_lse_num",
+            "pipeline_segment.dest_blk_num"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9891,
+          "confidence": 0.9558,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "19",
+        "text": "Each origin lease number corresponds to exactly one origin block number, and each origin block number corresponds to exactly one origin lease number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"orig_lse_num\" = b.\"orig_lse_num\" AND a.\"orig_blk_num\" <> b.\"orig_blk_num\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.orig_lse_num",
+            "pipeline_segment.orig_blk_num"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9945,
+          "confidence": 0.9808,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "20",
+        "text": "A pipeline segment's burial design flag and receiving segment number together determine its authorization code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"bur_dsgn_fl\" = b.\"bur_dsgn_fl\" AND a.\"recv_seg_num\" = b.\"recv_seg_num\" AND a.\"auth_code\" <> b.\"auth_code\" WHERE a.\"segment_num\" <> b.\"segment_num\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.bur_dsgn_fl",
+            "pipeline_segment.recv_seg_num",
+            "pipeline_segment.auth_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9848,
+          "confidence": 0.9654,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "21",
+        "text": "A pipeline segment's burial design flag and receiving segment number together determine its facility operator.",
+        "expression": "NOT EXISTS (SELECT 1 FROM pipeline_segment a JOIN pipeline_segment b ON a.\"bur_dsgn_fl\" = b.\"bur_dsgn_fl\" AND a.\"recv_seg_num\" = b.\"recv_seg_num\" AND a.\"facil_operator\" <> b.\"facil_operator\" WHERE a.\"segment_num\" <> b.\"segment_num\")",
+        "scope": {
+          "tables": [
+            "pipeline_segment"
+          ],
+          "columns": [
+            "pipeline_segment.bur_dsgn_fl",
+            "pipeline_segment.recv_seg_num",
+            "pipeline_segment.facil_operator"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9848,
+          "confidence": 0.9577,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "22",
+        "text": "A plan_site case usually starts with the plan submission being received (plan_sub_recv_dt).",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_sub_recv_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 0.9773,
+          "confidence": 0.9773,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "23",
+        "text": "A plan_site's plan submission (plan_sub_recv_dt) is received before its final action date (plan_fnl_actn_dt).",
+        "expression": "\"plan_fnl_actn_dt\" IS NULL OR \"plan_sub_recv_dt\" IS NULL OR CAST(\"plan_sub_recv_dt\" AS TIMESTAMP) <= CAST(\"plan_fnl_actn_dt\" AS TIMESTAMP)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_sub_recv_dt",
+            "plan_site.plan_fnl_actn_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "24",
+        "text": "A plan_site's final action (plan_fnl_actn_dt) happens before its site cancellation date (site_cancel_dt).",
+        "expression": "\"site_cancel_dt\" IS NULL OR \"plan_fnl_actn_dt\" IS NULL OR CAST(\"plan_fnl_actn_dt\" AS TIMESTAMP) < CAST(\"site_cancel_dt\" AS TIMESTAMP)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.site_cancel_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "25",
+        "text": "Every plan_site has a plan submission received date (plan_sub_recv_dt).",
+        "expression": "\"plan_sub_recv_dt\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_sub_recv_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "26",
+        "text": "Most plan_site records have a final action date (plan_fnl_actn_dt).",
+        "expression": "\"plan_fnl_actn_dt\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9921,
+          "confidence": 0.9921,
+          "violations": 24,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "27",
+        "text": "A plan site's protraction number determines its surface area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.surf_prot_num = p2.surf_prot_num WHERE p1.surf_area_code IS DISTINCT FROM p2.surf_area_code)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.surf_prot_num",
+            "plan_site.surf_area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "28",
+        "text": "A plan site's surface area code determines its surface projection zone.",
+        "expression": "NOT EXISTS (SELECT \"surf_area_code\" FROM \"plan_site\" WHERE \"surf_area_code\" IS NOT NULL GROUP BY \"surf_area_code\" HAVING COUNT(DISTINCT \"surf_proj_zone\") > 1)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.surf_area_code",
+            "plan_site.surf_proj_zone"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9993,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "29",
+        "text": "A plan site's plan final action date determines its plan control code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.plan_ctrl_cd IS DISTINCT FROM p2.plan_ctrl_cd)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.plan_ctrl_cd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9526,
+          "confidence": 0.972,
+          "violations": 46,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "30",
+        "text": "A plan site's plan final action date determines its site cancellation date.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.site_cancel_dt IS DISTINCT FROM p2.site_cancel_dt)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.site_cancel_dt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9629,
+          "confidence": 0.9226,
+          "violations": 36,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "31",
+        "text": "A plan site's plan final action date determines its plan final action code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.plan_fnl_actn_cd IS DISTINCT FROM p2.plan_fnl_actn_cd)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.plan_fnl_actn_cd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.999,
+          "confidence": 0.9987,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "32",
+        "text": "A plan site's plan final action date determines its surface area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.surf_area_code IS DISTINCT FROM p2.surf_area_code)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.surf_area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9258,
+          "confidence": 0.9569,
+          "violations": 72,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "33",
+        "text": "A plan site's plan final action date determines its protraction number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.surf_prot_num IS DISTINCT FROM p2.surf_prot_num)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.surf_prot_num"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9197,
+          "confidence": 0.9493,
+          "violations": 78,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "34",
+        "text": "A plan site's plan final action date determines its surface projection zone.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.surf_proj_zone IS DISTINCT FROM p2.surf_proj_zone)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.surf_proj_zone"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9609,
+          "confidence": 0.9743,
+          "violations": 38,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "35",
+        "text": "A plan site's plan final action date determines its plan type code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_fnl_actn_dt = p2.plan_fnl_actn_dt WHERE p1.plan_type_code IS DISTINCT FROM p2.plan_type_code)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_fnl_actn_dt",
+            "plan_site.plan_type_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9712,
+          "confidence": 0.9852,
+          "violations": 28,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "36",
+        "text": "A plan site's site cancellation date determines its plan final action code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.site_cancel_dt = p2.site_cancel_dt WHERE p1.plan_fnl_actn_cd IS DISTINCT FROM p2.plan_fnl_actn_cd)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.site_cancel_dt",
+            "plan_site.plan_fnl_actn_cd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9822,
+          "confidence": 0.9852,
+          "violations": 3,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "37",
+        "text": "A plan site's plan control number determines its plan control code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_ctrl_num = p2.plan_ctrl_num WHERE p1.plan_ctrl_cd IS DISTINCT FROM p2.plan_ctrl_cd)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_ctrl_num",
+            "plan_site.plan_ctrl_cd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9551,
+          "confidence": 0.9714,
+          "violations": 46,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "38",
+        "text": "A plan site's plan control number determines its plan final action code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_ctrl_num = p2.plan_ctrl_num WHERE p1.plan_fnl_actn_cd IS DISTINCT FROM p2.plan_fnl_actn_cd)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_ctrl_num",
+            "plan_site.plan_fnl_actn_cd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9971,
+          "confidence": 0.9987,
+          "violations": 3,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "39",
+        "text": "A plan site's plan control number determines its surface area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_ctrl_num = p2.plan_ctrl_num WHERE p1.surf_area_code IS DISTINCT FROM p2.surf_area_code)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_ctrl_num",
+            "plan_site.surf_area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.957,
+          "confidence": 0.972,
+          "violations": 44,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "40",
+        "text": "A plan site's plan control number determines its protraction number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_ctrl_num = p2.plan_ctrl_num WHERE p1.surf_prot_num IS DISTINCT FROM p2.surf_prot_num)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_ctrl_num",
+            "plan_site.surf_prot_num"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9531,
+          "confidence": 0.9677,
+          "violations": 48,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "41",
+        "text": "A plan site's plan control number determines its surface projection zone.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_ctrl_num = p2.plan_ctrl_num WHERE p1.surf_proj_zone IS DISTINCT FROM p2.surf_proj_zone)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_ctrl_num",
+            "plan_site.surf_proj_zone"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9775,
+          "confidence": 0.9888,
+          "violations": 23,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "42",
+        "text": "A plan site's plan control number determines its plan type code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM plan_site p1 JOIN plan_site p2 ON p1.plan_ctrl_num = p2.plan_ctrl_num WHERE p1.plan_type_code IS DISTINCT FROM p2.plan_type_code)",
+        "scope": {
+          "tables": [
+            "plan_site"
+          ],
+          "columns": [
+            "plan_site.plan_ctrl_num",
+            "plan_site.plan_type_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9785,
+          "confidence": 0.9858,
+          "violations": 22,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "43",
+        "text": "Each water depth corresponds to a single company number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.water_depth = b.water_depth WHERE a.mms_company_num <> b.mms_company_num)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.water_depth",
+            "platform_application.mms_company_num"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "44",
+        "text": "Each water depth corresponds to a single PVP flag value.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.water_depth = b.water_depth WHERE a.pvp_flag <> b.pvp_flag)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.water_depth",
+            "platform_application.pvp_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "45",
+        "text": "Each surface east-west distance corresponds to a single area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.surface_e_w_distance = b.surface_e_w_distance WHERE a.area_code <> b.area_code)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.surface_e_w_distance",
+            "platform_application.area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "46",
+        "text": "Each surface north-south distance corresponds to a single area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.surface_n_s_distance = b.surface_n_s_distance WHERE a.area_code <> b.area_code)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.surface_n_s_distance",
+            "platform_application.area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "47",
+        "text": "Each surface north-south distance corresponds to a single block number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.surface_n_s_distance = b.surface_n_s_distance WHERE a.block_number <> b.block_number)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.surface_n_s_distance",
+            "platform_application.block_number"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "48",
+        "text": "Each surface north-south distance corresponds to a single surface north-south code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.surface_n_s_distance = b.surface_n_s_distance WHERE a.surface_n_s_code <> b.surface_n_s_code)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.surface_n_s_distance",
+            "platform_application.surface_n_s_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "49",
+        "text": "Each structure name corresponds to a single company number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.structure_name = b.structure_name WHERE a.mms_company_num <> b.mms_company_num)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.structure_name",
+            "platform_application.mms_company_num"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "50",
+        "text": "Each block number corresponds to a single company number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.block_number = b.block_number WHERE a.mms_company_num <> b.mms_company_num)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.block_number",
+            "platform_application.mms_company_num"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "51",
+        "text": "Each block number corresponds to a single PVP flag value.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.block_number = b.block_number WHERE a.pvp_flag <> b.pvp_flag)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.block_number",
+            "platform_application.pvp_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "52",
+        "text": "Each area code corresponds to a single company number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.area_code = b.area_code WHERE a.mms_company_num <> b.mms_company_num)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.area_code",
+            "platform_application.mms_company_num"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "53",
+        "text": "Each surface lease number corresponds to a single area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.surface_lease_number = b.surface_lease_number WHERE a.area_code <> b.area_code)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.surface_lease_number",
+            "platform_application.area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "54",
+        "text": "Each surface lease number corresponds to a single PVP flag value.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.surface_lease_number = b.surface_lease_number WHERE a.pvp_flag <> b.pvp_flag)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.surface_lease_number",
+            "platform_application.pvp_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "55",
+        "text": "A platform application's expiration date and its temporary structure flag always correspond together.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.platform_expiration_date = b.platform_expiration_date WHERE a.temporary_structure_flag <> b.temporary_structure_flag)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.platform_expiration_date",
+            "platform_application.temporary_structure_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "56",
+        "text": "Each company number corresponds to a single business associate name and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.mms_company_num = b.mms_company_num WHERE a.bus_asc_name <> b.bus_asc_name)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.mms_company_num",
+            "platform_application.bus_asc_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "57",
+        "text": "A block number together with a platform approved date determines a single surface east-west distance.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.block_number = b.block_number AND a.platform_approved_date = b.platform_approved_date WHERE a.surface_e_w_distance <> b.surface_e_w_distance)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.block_number",
+            "platform_application.platform_approved_date",
+            "platform_application.surface_e_w_distance"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "58",
+        "text": "An area code together with a platform approved date determines a single surface lease number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.area_code = b.area_code AND a.platform_approved_date = b.platform_approved_date WHERE a.surface_lease_number <> b.surface_lease_number)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.area_code",
+            "platform_application.platform_approved_date",
+            "platform_application.surface_lease_number"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "59",
+        "text": "An area code together with a platform approved date determines a single block number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_application a JOIN platform_application b ON a.area_code = b.area_code AND a.platform_approved_date = b.platform_approved_date WHERE a.block_number <> b.block_number)",
+        "scope": {
+          "tables": [
+            "platform_application"
+          ],
+          "columns": [
+            "platform_application.area_code",
+            "platform_application.platform_approved_date",
+            "platform_application.block_number"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "60",
+        "text": "A platform_structure's lifecycle starts with its install_date.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.install_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "61",
+        "text": "A platform_structure's install_date happens before its removal_date.",
+        "expression": "\"install_date\" IS NULL OR \"removal_date\" IS NULL OR CAST(\"install_date\" AS DATE) < CAST(\"removal_date\" AS DATE)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.install_date",
+            "platform_structure.removal_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "62",
+        "text": "A platform_structure's removal_date happens no later than its ste_clrnce_date.",
+        "expression": "\"removal_date\" IS NULL OR \"ste_clrnce_date\" IS NULL OR CAST(\"removal_date\" AS DATE) <= CAST(\"ste_clrnce_date\" AS DATE)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.removal_date",
+            "platform_structure.ste_clrnce_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "63",
+        "text": "A platform_structure's lease_number determines its area_code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure t1 JOIN platform_structure t2 ON t1.\"lease_number\" = t2.\"lease_number\" WHERE t1.\"area_code\" <> t2.\"area_code\")",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.lease_number",
+            "platform_structure.area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9828,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "64",
+        "text": "A platform_structure's lease_number determines its block_number, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure t1 JOIN platform_structure t2 ON t1.\"lease_number\" = t2.\"lease_number\" WHERE t1.\"block_number\" <> t2.\"block_number\")",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.lease_number",
+            "platform_structure.block_number"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9858,
+          "confidence": 0.9759,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "65",
+        "text": "A platform_structure's lease_number determines its district_code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure t1 JOIN platform_structure t2 ON t1.\"lease_number\" = t2.\"lease_number\" WHERE t1.\"district_code\" <> t2.\"district_code\")",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.lease_number",
+            "platform_structure.district_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9863,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "66",
+        "text": "Each platform complex has a single attended-8-hour flag value for all its structures.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.complex_id_num = b.complex_id_num WHERE a.attended_8_hr_fl <> b.attended_8_hr_fl)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.complex_id_num",
+            "platform_structure.attended_8_hr_fl"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "67",
+        "text": "Each platform complex has a single manned-24-hour flag value for all its structures.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.complex_id_num = b.complex_id_num WHERE a.manned_24_hr_fl <> b.manned_24_hr_fl)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.complex_id_num",
+            "platform_structure.manned_24_hr_fl"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "68",
+        "text": "A structure name determines the business associate name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.structure_name = b.structure_name WHERE a.bus_asc_name <> b.bus_asc_name)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.structure_name",
+            "platform_structure.bus_asc_name"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9767,
+          "confidence": 0.9931,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "69",
+        "text": "A field name code determines the business associate name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.field_name_code = b.field_name_code WHERE a.bus_asc_name <> b.bus_asc_name)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.field_name_code",
+            "platform_structure.bus_asc_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "70",
+        "text": "A field name code determines the district code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.field_name_code = b.field_name_code WHERE a.district_code <> b.district_code)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.field_name_code",
+            "platform_structure.district_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9889,
+          "confidence": 0.9347,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "71",
+        "text": "A field name code determines the project code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.field_name_code = b.field_name_code WHERE a.proj_code <> b.proj_code)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.field_name_code",
+            "platform_structure.proj_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9889,
+          "confidence": 0.9794,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "72",
+        "text": "An area code determines the district code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.area_code = b.area_code WHERE a.district_code <> b.district_code)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.area_code",
+            "platform_structure.district_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9474,
+          "confidence": 0.9966,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "73",
+        "text": "An area code determines the project code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM platform_structure a JOIN platform_structure b ON a.area_code = b.area_code WHERE a.proj_code <> b.proj_code)",
+        "scope": {
+          "tables": [
+            "platform_structure"
+          ],
+          "columns": [
+            "platform_structure.area_code",
+            "platform_structure.proj_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9931,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "74",
+        "text": "Each complex_id_number corresponds to exactly one lease_number, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.complex_id_number = b.complex_id_number AND a.lease_number <> b.lease_number)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.complex_id_number",
+            "structure_removal.lease_number"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "75",
+        "text": "Each complex_id_number corresponds to exactly one block_number, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.complex_id_number = b.complex_id_number AND a.block_number <> b.block_number)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.complex_id_number",
+            "structure_removal.block_number"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "76",
+        "text": "Each area_code corresponds to exactly one district_code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.area_code = b.area_code AND a.district_code <> b.district_code)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.area_code",
+            "structure_removal.district_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "77",
+        "text": "Each lease_number corresponds to exactly one area_code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.lease_number = b.lease_number AND a.area_code <> b.area_code)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.lease_number",
+            "structure_removal.area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "78",
+        "text": "Each application_number corresponds to exactly one area_code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.application_number = b.application_number AND a.area_code <> b.area_code)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.application_number",
+            "structure_removal.area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "79",
+        "text": "Each application_number corresponds to exactly one structure_name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.application_number = b.application_number AND a.structure_name <> b.structure_name)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.application_number",
+            "structure_removal.structure_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "80",
+        "text": "Each application_number corresponds to exactly one structure_number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_removal a JOIN structure_removal b ON a.application_number = b.application_number AND a.structure_number <> b.structure_number)",
+        "scope": {
+          "tables": [
+            "structure_removal"
+          ],
+          "columns": [
+            "structure_removal.application_number",
+            "structure_removal.structure_number"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "81",
+        "text": "A well_borehole case almost always starts with well_spud_date.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.well_spud_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 0.9944,
+          "confidence": 0.9944,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "82",
+        "text": "A well's spud date occurs before or at the same time as its total depth date.",
+        "expression": "\"well_spud_date\" IS NULL OR \"total_depth_date\" IS NULL OR CAST(\"well_spud_date\" AS DATE) <= CAST(\"total_depth_date\" AS DATE)",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.well_spud_date",
+            "well_borehole.total_depth_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "83",
+        "text": "A well's total depth date occurs before any of its monthly production dates.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production mp JOIN well_borehole wb ON mp.api_well_number = wb.api_well_number WHERE CAST(mp.production_date AS DATE) <= CAST(wb.total_depth_date AS DATE))",
+        "scope": {
+          "tables": [
+            "well_borehole",
+            "monthly_production"
+          ],
+          "columns": [
+            "well_borehole.total_depth_date",
+            "monthly_production.production_date"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "84",
+        "text": "Every well_borehole has a well_spud_date recorded.",
+        "expression": "\"well_spud_date\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.well_spud_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9896,
+          "confidence": 1.0,
+          "violations": 26,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "85",
+        "text": "Every well_borehole has a total_depth_date recorded.",
+        "expression": "\"total_depth_date\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.total_depth_date"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9896,
+          "confidence": 1.0,
+          "violations": 26,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "86",
+        "text": "A lease's surface lease number determines the operating company name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM well_borehole a JOIN well_borehole b ON a.surf_lease_number = b.surf_lease_number WHERE a.company_name <> b.company_name)",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.surf_lease_number",
+            "well_borehole.company_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "87",
+        "text": "A well's bottom block number determines its operating company name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM well_borehole a JOIN well_borehole b ON a.botm_block_number = b.botm_block_number WHERE a.company_name <> b.company_name)",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.botm_block_number",
+            "well_borehole.company_name"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9746,
+          "confidence": 0.9848,
+          "violations": 5,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "88",
+        "text": "A well's bottom area code determines its operating company name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM well_borehole a JOIN well_borehole b ON a.botm_area_code = b.botm_area_code WHERE a.company_name <> b.company_name)",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.botm_area_code",
+            "well_borehole.company_name"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9091,
+          "confidence": 0.9916,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "89",
+        "text": "A well's bottom lease number determines its bottom area code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM well_borehole a JOIN well_borehole b ON a.botm_lease_number = b.botm_lease_number WHERE a.botm_area_code <> b.botm_area_code)",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.botm_lease_number",
+            "well_borehole.botm_area_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "90",
+        "text": "A well's bottom lease number determines its operating company name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM well_borehole a JOIN well_borehole b ON a.botm_lease_number = b.botm_lease_number WHERE a.company_name <> b.company_name)",
+        "scope": {
+          "tables": [
+            "well_borehole"
+          ],
+          "columns": [
+            "well_borehole.botm_lease_number",
+            "well_borehole.company_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "91",
+        "text": "Each company name in incident_of_noncompliance corresponds to exactly one mms company number, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM incident_of_noncompliance a JOIN incident_of_noncompliance b ON a.company_name = b.company_name AND a.mms_company_num <> b.mms_company_num)",
+        "scope": {
+          "tables": [
+            "incident_of_noncompliance"
+          ],
+          "columns": [
+            "incident_of_noncompliance.company_name",
+            "incident_of_noncompliance.mms_company_num"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9898,
+          "confidence": 0.9993,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "92",
+        "text": "An id_number in incident_of_noncompliance corresponds to a single structure name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM incident_of_noncompliance a JOIN incident_of_noncompliance b ON a.id_number = b.id_number AND a.structure_name <> b.structure_name)",
+        "scope": {
+          "tables": [
+            "incident_of_noncompliance"
+          ],
+          "columns": [
+            "incident_of_noncompliance.id_number",
+            "incident_of_noncompliance.structure_name"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9039,
+          "confidence": 0.9575,
+          "violations": 22,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "93",
+        "text": "Each mms company number in inspection corresponds to exactly one business associate name, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM inspection a JOIN inspection b ON a.mms_company_num = b.mms_company_num AND a.bus_asc_name <> b.bus_asc_name)",
+        "scope": {
+          "tables": [
+            "inspection"
+          ],
+          "columns": [
+            "inspection.mms_company_num",
+            "inspection.bus_asc_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "94",
+        "text": "Each operator name in monthly_production corresponds to exactly one operator number, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.operator_name = b.operator_name AND a.operator_num <> b.operator_num)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.operator_name",
+            "monthly_production.operator_num"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "95",
+        "text": "Each area/block identifies a single lease number, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.area_block_bottom_area_bottom_block = b.area_block_bottom_area_bottom_block AND a.lease_number <> b.lease_number)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.area_block_bottom_area_bottom_block",
+            "monthly_production.lease_number"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9877,
+          "confidence": 0.9983,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "96",
+        "text": "A well status code in monthly_production always corresponds to the same product code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.well_status_code = b.well_status_code AND a.product_code <> b.product_code)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.well_status_code",
+            "monthly_production.product_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "97",
+        "text": "Each api well number corresponds to exactly one completion name, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.api_well_number = b.api_well_number AND a.completion_name <> b.completion_name)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.api_well_number",
+            "monthly_production.completion_name"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9392,
+          "confidence": 0.9429,
+          "violations": 36,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "98",
+        "text": "Each api well number is located in a single area/block.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.api_well_number = b.api_well_number AND a.area_block_bottom_area_bottom_block <> b.area_block_bottom_area_bottom_block)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.api_well_number",
+            "monthly_production.area_block_bottom_area_bottom_block"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9966,
+          "confidence": 0.9984,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "99",
+        "text": "Each api well number belongs to a single field name code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.api_well_number = b.api_well_number AND a.field_name_code <> b.field_name_code)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.api_well_number",
+            "monthly_production.field_name_code"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "100",
+        "text": "Each lease number is associated with a single field name code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.lease_number = b.lease_number AND a.field_name_code <> b.field_name_code)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.lease_number",
+            "monthly_production.field_name_code"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9878,
+          "confidence": 0.9985,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "101",
+        "text": "A monthly_production row's field_name_code together with first_production_date determines the area_block_bottom_area_bottom_block.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.field_name_code = b.field_name_code AND a.first_production_date = b.first_production_date WHERE a.area_block_bottom_area_bottom_block <> b.area_block_bottom_area_bottom_block)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.field_name_code",
+            "monthly_production.first_production_date",
+            "monthly_production.area_block_bottom_area_bottom_block"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9853,
+          "confidence": 0.9345,
+          "violations": 6,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "102",
+        "text": "A monthly_production row's lease_number together with first_production_date determines the api_well_number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM monthly_production a JOIN monthly_production b ON a.lease_number = b.lease_number AND a.first_production_date = b.first_production_date WHERE a.api_well_number <> b.api_well_number)",
+        "scope": {
+          "tables": [
+            "monthly_production"
+          ],
+          "columns": [
+            "monthly_production.lease_number",
+            "monthly_production.first_production_date",
+            "monthly_production.api_well_number"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9687,
+          "confidence": 0.7414,
+          "violations": 13,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      }
+    ]
+  },
+  "generation_params": null,
+  "seal": null,
+  "source_evidence": {
+    "origin": "live_connection",
+    "engine": "postgres",
+    "host": "host.docker.internal",
+    "port": 5440,
+    "database": "gom_operations",
+    "server_id": "7717942316521508898"
+  }
+}

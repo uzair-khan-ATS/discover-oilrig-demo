@@ -1,0 +1,7 @@
+{
+ "_source": "BSEE data definitions (data.bsee.gov field descriptions); display labels only",
+ "borehole_stat_cd": { "PA": "Permanently abandoned", "TA": "Temporarily abandoned", "COM": "Completed", "ST": "Sidetracked", "CNL": "Cancelled", "AST": "Approved sidetrack" },
+ "struc_type_code": { "FIXED": "Fixed platform", "CAIS": "Caisson", "WP": "Well protector", "MOPU": "Mobile production unit", "TLP": "Tension-leg platform", "MTLP": "Mini tension-leg platform" },
+ "status_code": { "ACT": "Active", "ABN": "Abandoned", "OUT": "Out of service", "COMB": "Combined", "CNCL": "Cancelled", "PABN": "Partially abandoned", "REM": "Removed", "PREM": "Partially removed", "PROP": "Proposed", "A/C": "Active / combined" },
+ "inc_enfrc_code": { "W": "Warning", "C": "Component shut-in", "S": "Facility shut-in" }
+}

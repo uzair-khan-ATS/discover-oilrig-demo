@@ -1,0 +1,13 @@
+node_modules/
+.env
+real/.env
+real/raw/
+*.log
+# The earlier North Field Alpha demo lives in this folder but not in this repo.
+/app/
+/data/
+/generate/
+/live/
+/semantica/
+/Open ASCEND Discover demo.cmd
+/Start Discover live demo.cmd

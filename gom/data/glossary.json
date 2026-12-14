@@ -1,0 +1,900 @@
+{
+ "built": "2026-12-11T07:40:12.424Z",
+ "terms": [
+  {
+   "class": "PlatformStructure",
+   "term": "Platform Structure",
+   "definition": "A fixed or floating offshore platform in the Gulf of Mexico used for drilling, production, or processing.",
+   "category": "Asset",
+   "table": "platform_structure",
+   "rows": 291,
+   "documents": null,
+   "fields": [
+    {
+     "property": "structureName",
+     "column": "platform_structure.structure_name",
+     "meaning": "Platform name or designation",
+     "examples": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    {
+     "property": "complexIdNumber",
+     "column": "platform_structure.complex_id_num",
+     "meaning": "ID of the platform complex",
+     "examples": [
+      "21170",
+      "1490",
+      "23474"
+     ]
+    },
+    {
+     "property": "areaCode",
+     "column": "platform_structure.area_code",
+     "meaning": "Offshore area code",
+     "examples": [
+      "SS",
+      "EI",
+      "MP"
+     ]
+    },
+    {
+     "property": "blockNumber",
+     "column": "platform_structure.block_number",
+     "meaning": "Lease block number",
+     "examples": [
+      "28",
+      "149",
+      "69"
+     ]
+    },
+    {
+     "property": "waterDepth",
+     "column": "platform_structure.water_depth",
+     "meaning": "Water depth at platform, feet",
+     "examples": [
+      "50",
+      "15",
+      "61"
+     ]
+    },
+    {
+     "property": "installDate",
+     "column": "platform_structure.install_date",
+     "meaning": "Date platform was installed",
+     "examples": [
+      "1985-01-01",
+      "1981-01-01",
+      "1966-01-01"
+     ]
+    },
+    {
+     "property": "removalDate",
+     "column": "platform_structure.removal_date",
+     "meaning": "Date platform was removed",
+     "examples": [
+      "1997-02-13",
+      "2016-10-24",
+      "2016-10-25"
+     ]
+    },
+    {
+     "property": "hasLease",
+     "column": "platform_structure.lease_number",
+     "meaning": "Lease the platform sits on",
+     "examples": [
+      "00346",
+      "00434",
+      "G24954"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "has lease",
+     "to": [
+      "Lease"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/PlatformStructure"
+  },
+  {
+   "class": "PlatformApplication",
+   "term": "Platform Application",
+   "definition": "A request submitted to regulators to install or modify an offshore platform structure.",
+   "category": "Document",
+   "table": "platform_application",
+   "rows": 60,
+   "documents": null,
+   "fields": [
+    {
+     "property": "areaCode",
+     "column": "platform_application.area_code",
+     "meaning": "Offshore area code",
+     "examples": [
+      "MP",
+      "VR",
+      "EI"
+     ]
+    },
+    {
+     "property": "blockNumber",
+     "column": "platform_application.block_number",
+     "meaning": "Lease block number",
+     "examples": [
+      "108",
+      "23",
+      "243"
+     ]
+    },
+    {
+     "property": "waterDepth",
+     "column": "platform_application.water_depth",
+     "meaning": "Water depth at proposed site",
+     "examples": [
+      "75",
+      "2850",
+      "415"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "platform_application.mms_company_num",
+     "meaning": "Applicant company number",
+     "examples": [
+      "01284",
+      "03148"
+     ]
+    },
+    {
+     "property": "appliesToStructure",
+     "column": "platform_application.structure_name",
+     "meaning": "Structure the application concerns",
+     "examples": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "applies to structure",
+     "to": [
+      "Platform Structure"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/PlatformApplication"
+  },
+  {
+   "class": "StructureRemoval",
+   "term": "Structure Removal",
+   "definition": "A record of decommissioning and removing an offshore platform, including proposed and actual removal and site clearance.",
+   "category": "Activity",
+   "table": "structure_removal",
+   "rows": 208,
+   "documents": null,
+   "fields": [
+    {
+     "property": "areaCode",
+     "column": "structure_removal.area_code",
+     "meaning": "Offshore area code",
+     "examples": [
+      "SS",
+      "EI",
+      "WC"
+     ]
+    },
+    {
+     "property": "blockNumber",
+     "column": "structure_removal.block_number",
+     "meaning": "Lease block number",
+     "examples": [
+      "149",
+      "180",
+      "28"
+     ]
+    },
+    {
+     "property": "waterDepth",
+     "column": "structure_removal.water_depth",
+     "meaning": "Water depth at removed structure",
+     "examples": [
+      "50",
+      "20",
+      "15"
+     ]
+    },
+    {
+     "property": "removalDate",
+     "column": "structure_removal.removal_date",
+     "meaning": "Actual removal date",
+     "examples": [
+      "1997-02-13",
+      "2025-08-24",
+      "2017-11-03"
+     ]
+    },
+    {
+     "property": "hasLease",
+     "column": "structure_removal.lease_number",
+     "meaning": "Lease of removed structure",
+     "examples": [
+      "00763",
+      "00434",
+      "G24954"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "structure_removal.mms_company_num",
+     "meaning": "Company performing removal",
+     "examples": [
+      "01284"
+     ]
+    },
+    {
+     "property": "locatedOnStructure",
+     "column": "structure_removal.structure_number",
+     "meaning": "Structure being removed",
+     "examples": [
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "has lease",
+     "to": [
+      "Lease"
+     ]
+    },
+    {
+     "via": "located on structure",
+     "to": [
+      "Platform Structure"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/StructureRemoval"
+  },
+  {
+   "class": "IncidentOfNoncompliance",
+   "term": "Incident of Noncompliance (INC)",
+   "definition": "A violation notice issued by BSEE, the US offshore safety regulator, against a structure or company for breaking rules.",
+   "category": "Regulatory",
+   "table": "incident_of_noncompliance",
+   "rows": 6794,
+   "documents": null,
+   "fields": [
+    {
+     "property": "incNumber",
+     "column": "incident_of_noncompliance.inc_number",
+     "meaning": "Violation reference number",
+     "examples": [
+      "G111",
+      "G110",
+      "G112"
+     ]
+    },
+    {
+     "property": "incIssueDate",
+     "column": "incident_of_noncompliance.inc_issue_date",
+     "meaning": "Date violation was issued",
+     "examples": [
+      "1992-09-09",
+      "1992-01-15",
+      "1989-02-13"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "incident_of_noncompliance.mms_company_num",
+     "meaning": "Company cited",
+     "examples": [
+      "01284",
+      "01091",
+      "00056"
+     ]
+    },
+    {
+     "property": "locatedOnStructure",
+     "column": "incident_of_noncompliance.structure_number",
+     "meaning": "Structure where violation found",
+     "examples": [
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "located on structure",
+     "to": [
+      "Platform Structure"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/IncidentOfNoncompliance"
+  },
+  {
+   "class": "Inspection",
+   "term": "Inspection",
+   "definition": "A BSEE safety and compliance visit to an offshore structure or company operation.",
+   "category": "Event",
+   "table": "inspection",
+   "rows": 8497,
+   "documents": null,
+   "fields": [
+    {
+     "property": "inspectionEndDate",
+     "column": "inspection.insp_end_date",
+     "meaning": "Date inspection finished",
+     "examples": [
+      "2002-05-21",
+      "2003-07-31",
+      "1997-09-11"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "inspection.mms_company_num",
+     "meaning": "Company inspected",
+     "examples": [
+      "01284",
+      "00035",
+      "02219"
+     ]
+    },
+    {
+     "property": "inspectsStructure",
+     "column": "inspection.id_number",
+     "meaning": "Structure inspected",
+     "examples": [
+      "21809",
+      "94112",
+      "22380"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "inspects structure",
+     "to": [
+      "Platform Structure"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/Inspection"
+  },
+  {
+   "class": "WellBorehole",
+   "term": "Well Borehole",
+   "definition": "A drilled well hole, with its surface starting point, bottom location, depths, and status.",
+   "category": "Asset",
+   "table": "well_borehole",
+   "rows": 2504,
+   "documents": null,
+   "fields": [
+    {
+     "property": "apiWellNumber",
+     "column": "well_borehole.api_well_number",
+     "meaning": "Unique national well identifier",
+     "examples": [
+      "177250100800",
+      "608164022300",
+      "177192004802"
+     ]
+    },
+    {
+     "property": "wellSpudDate",
+     "column": "well_borehole.well_spud_date",
+     "meaning": "Date drilling started",
+     "examples": [
+      "2000-10-14",
+      "2004-09-27",
+      "1981-12-27"
+     ]
+    },
+    {
+     "property": "waterDepth",
+     "column": "well_borehole.water_depth",
+     "meaning": "Water depth at well, feet",
+     "examples": [
+      "168",
+      "220",
+      "172"
+     ]
+    },
+    {
+     "property": "hasLease",
+     "column": "well_borehole.botm_lease_number",
+     "meaning": "Lease at well bottom",
+     "examples": [
+      "00828",
+      "G01083",
+      "G02061"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "well_borehole.company_name",
+     "meaning": "Operating company",
+     "examples": [
+      "W & T Offshore, Inc.",
+      "W & T Energy VI, LLC"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "has lease",
+     "to": [
+      "Lease"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/WellBorehole"
+  },
+  {
+   "class": "MonthlyProduction",
+   "term": "Monthly Production",
+   "definition": "Monthly volumes of oil, gas, and water produced, and fluids injected, for one well completion.",
+   "category": "Activity",
+   "table": "monthly_production",
+   "rows": 14979,
+   "documents": null,
+   "fields": [
+    {
+     "property": "apiWellNumber",
+     "column": "monthly_production.api_well_number",
+     "meaning": "Well identifier",
+     "examples": [
+      "177044111900",
+      "177114097900",
+      "177114070100"
+     ]
+    },
+    {
+     "property": "productionDate",
+     "column": "monthly_production.production_date",
+     "meaning": "Production month",
+     "examples": [
+      "2024-06-01",
+      "2024-10-01",
+      "2024-08-01"
+     ]
+    },
+    {
+     "property": "monthlyOilVolume",
+     "column": "monthly_production.monthly_oil_volume",
+     "meaning": "Oil produced that month, barrels",
+     "examples": [
+      "0",
+      "33",
+      "48"
+     ]
+    },
+    {
+     "property": "monthlyGasVolume",
+     "column": "monthly_production.monthly_gas_volume",
+     "meaning": "Gas produced, thousand cubic feet",
+     "examples": [
+      "0",
+      "54",
+      "7"
+     ]
+    },
+    {
+     "property": "hasLease",
+     "column": "monthly_production.lease_number",
+     "meaning": "Lease producing the volumes",
+     "examples": [
+      "G02061",
+      "00830",
+      "G01083"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "monthly_production.operator_num",
+     "meaning": "Operator company number",
+     "examples": [
+      "01284",
+      "03148"
+     ]
+    },
+    {
+     "property": "producesFromWell",
+     "column": "monthly_production.api_well_number",
+     "meaning": "Well producing the volumes",
+     "examples": [
+      "177044111900",
+      "177114097900",
+      "177114070100"
+     ]
+    },
+    {
+     "property": "areaCode",
+     "column": "monthly_production.area_block_bottom_area_bottom_block",
+     "meaning": "Area and block of well",
+     "examples": [
+      "EC  321",
+      "SS  229",
+      "WD   73"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "has lease",
+     "to": [
+      "Lease"
+     ]
+    },
+    {
+     "via": "produces from well",
+     "to": [
+      "Well Borehole"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/MonthlyProduction"
+  },
+  {
+   "class": "PipelineSegment",
+   "term": "Pipeline Segment",
+   "definition": "A section of offshore pipeline running between an origin and a destination, such as two platforms.",
+   "category": "Asset",
+   "table": "pipeline_segment",
+   "rows": 520,
+   "documents": null,
+   "fields": [
+    {
+     "property": "segmentNumber",
+     "column": "pipeline_segment.segment_num",
+     "meaning": "Pipeline segment identifier",
+     "examples": [
+      "17379",
+      "6876",
+      "11408"
+     ]
+    },
+    {
+     "property": "segmentLength",
+     "column": "pipeline_segment.seg_length",
+     "meaning": "Segment length, feet",
+     "examples": [
+      "0",
+      "14491",
+      "150"
+     ]
+    },
+    {
+     "property": "waterDepth",
+     "column": "pipeline_segment.max_wtr_dpth",
+     "meaning": "Maximum water depth along route",
+     "examples": [
+      "0",
+      "52",
+      "50"
+     ]
+    },
+    {
+     "property": "originatesAtStructure",
+     "column": "pipeline_segment.orig_id_name",
+     "meaning": "Starting structure",
+     "examples": [
+      "A",
+      "B",
+      "Platform A"
+     ]
+    },
+    {
+     "property": "terminatesAtStructure",
+     "column": "pipeline_segment.dest_id_name",
+     "meaning": "Ending structure",
+     "examples": [
+      "A",
+      "Platform A",
+      "B"
+     ]
+    },
+    {
+     "property": "hasLease",
+     "column": "pipeline_segment.orig_lse_num",
+     "meaning": "Lease at pipeline origin",
+     "examples": [
+      "00336",
+      "00372",
+      "G16493"
+     ]
+    },
+    {
+     "property": "operatedByCompany",
+     "column": "pipeline_segment.facil_operator",
+     "meaning": "Pipeline operator",
+     "examples": [
+      "01284",
+      "03148",
+      "03672"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "has lease",
+     "to": [
+      "Lease"
+     ]
+    },
+    {
+     "via": "originates at structure",
+     "to": [
+      "Platform Structure"
+     ]
+    },
+    {
+     "via": "terminates at structure",
+     "to": [
+      "Platform Structure"
+     ]
+    },
+    {
+     "via": "operated by company",
+     "to": [
+      "Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/PipelineSegment"
+  },
+  {
+   "class": "Lease",
+   "term": "Lease",
+   "definition": "A federal Outer Continental Shelf (OCS) lease granting rights to explore and produce, identified by number and status.",
+   "category": "Regulatory",
+   "table": "lease",
+   "rows": 272,
+   "documents": null,
+   "fields": [
+    {
+     "property": "leaseNumber",
+     "column": "lease.lease_number",
+     "meaning": "Lease identifier",
+     "examples": [
+      "G04832",
+      "G02353",
+      "G24905"
+     ]
+    },
+    {
+     "property": "leaseStatusCode",
+     "column": "lease.lease_status_cd",
+     "meaning": "Current lease status",
+     "examples": [
+      "TERMIN",
+      "PROD",
+      "UNIT"
+     ]
+    }
+   ],
+   "relates": [],
+   "uri": "https://ascend.example/gom/ontology/Lease"
+  },
+  {
+   "class": "PlanSite",
+   "term": "Plan Site",
+   "definition": "A proposed well or facility location listed in an exploration or development plan filed with regulators.",
+   "category": "Asset",
+   "table": "plan_site",
+   "rows": 3038,
+   "documents": null,
+   "fields": [
+    {
+     "property": "areaCode",
+     "column": "plan_site.surf_area_code",
+     "meaning": "Surface area code",
+     "examples": [
+      "SS",
+      "MP",
+      "WD"
+     ]
+    },
+    {
+     "property": "blockNumber",
+     "column": "plan_site.surf_block_num",
+     "meaning": "Surface block number",
+     "examples": [
+      "73",
+      "61",
+      "149"
+     ]
+    },
+    {
+     "property": "waterDepth",
+     "column": "plan_site.water_depth",
+     "meaning": "Water depth at site",
+     "examples": [
+      "0",
+      "50",
+      "52"
+     ]
+    },
+    {
+     "property": "hasLease",
+     "column": "plan_site.surf_lease_num",
+     "meaning": "Lease at surface location",
+     "examples": [
+      "G01083",
+      "G16493",
+      "G04832"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "has lease",
+     "to": [
+      "Lease"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/PlanSite"
+  },
+  {
+   "class": "Company",
+   "term": "Company",
+   "definition": "An operator or business associate registered with regulators to conduct offshore activities.",
+   "category": "Party",
+   "table": null,
+   "rows": null,
+   "documents": null,
+   "fields": [],
+   "relates": [],
+   "uri": "https://ascend.example/gom/ontology/Company"
+  },
+  {
+   "class": "Regulation",
+   "term": "Regulation",
+   "definition": "A section of the Code of Federal Regulations (CFR) governing offshore OCS operations, e.g., 30 CFR 250 Subpart A.",
+   "category": "Regulatory",
+   "table": null,
+   "rows": null,
+   "documents": 10,
+   "fields": [],
+   "relates": [
+    {
+     "via": "defines obligation",
+     "to": [
+      "Obligation"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/Regulation"
+  },
+  {
+   "class": "Obligation",
+   "term": "Compliance Obligation",
+   "definition": "A specific requirement an operator must meet under a regulation; breaches lead to noncompliance notices.",
+   "category": "Regulatory",
+   "table": null,
+   "rows": null,
+   "documents": null,
+   "fields": [],
+   "relates": [
+    {
+     "via": "related to INC",
+     "to": [
+      "Incident of Noncompliance"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/Obligation"
+  },
+  {
+   "class": "IncidentInvestigation",
+   "term": "Incident Investigation",
+   "definition": "A BSEE inquiry into an offshore accident or incident, documenting what happened, equipment involved, and causes.",
+   "category": "Event",
+   "table": null,
+   "rows": null,
+   "documents": 9,
+   "fields": [],
+   "relates": [
+    {
+     "via": "involves equipment",
+     "to": [
+      "Equipment"
+     ]
+    },
+    {
+     "via": "has cause",
+     "to": [
+      "Cause"
+     ]
+    },
+    {
+     "via": "occurs at structure",
+     "to": [
+      "Platform Structure"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/gom/ontology/IncidentInvestigation"
+  },
+  {
+   "class": "Equipment",
+   "term": "Equipment",
+   "definition": "A piece of equipment or component involved in an offshore incident, such as a crane or valve.",
+   "category": "Asset",
+   "table": null,
+   "rows": null,
+   "documents": null,
+   "fields": [],
+   "relates": [],
+   "uri": "https://ascend.example/gom/ontology/Equipment"
+  },
+  {
+   "class": "Cause",
+   "term": "Cause",
+   "definition": "A contributing or root reason identified by investigators as leading to an offshore incident.",
+   "category": "Event",
+   "table": null,
+   "rows": null,
+   "documents": null,
+   "fields": [],
+   "relates": [],
+   "uri": "https://ascend.example/gom/ontology/Cause"
+  }
+ ]
+}

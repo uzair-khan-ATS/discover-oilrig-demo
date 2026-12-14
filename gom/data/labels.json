@@ -1,0 +1,65 @@
+{
+ "activities": {
+  "incident_of_noncompliance.inc_issue_date#C": "Component shut-in INC issued",
+  "incident_of_noncompliance.inc_issue_date#S": "Facility shut-in INC issued",
+  "incident_of_noncompliance.inc_issue_date#W": "Warning INC issued",
+  "incident_of_noncompliance.insp_date#C": "Component shut-in violation found",
+  "incident_of_noncompliance.insp_date#S": "Facility shut-in violation found",
+  "incident_of_noncompliance.insp_date#W": "Warning-level violation found",
+  "inspection.insp_end_date": "Inspection completed",
+  "monthly_production.production_date": "Monthly production reported",
+  "pipeline_segment.aban_aprv_dt": "Pipeline abandonment approved",
+  "pipeline_segment.aban_date": "Pipeline abandoned",
+  "pipeline_segment.approved_date": "Pipeline application approved",
+  "pipeline_segment.init_hs_dt": "Pipeline hydrostatically tested",
+  "pipeline_segment.ppl_const_date": "Pipeline construction completed",
+  "plan_site.plan_fnl_actn_dt": "Plan final action taken",
+  "plan_site.plan_sub_recv_dt": "Plan submission received",
+  "plan_site.site_cancel_dt": "Plan site cancelled",
+  "platform_application.application_received_date": "Platform application received",
+  "platform_application.platform_approved_date": "Platform application approved",
+  "platform_structure.install_date": "Platform installed",
+  "platform_structure.removal_date": "Platform removed",
+  "platform_structure.ste_clrnce_date": "Platform site cleared",
+  "structure_removal.final_action_date#INITIAL": "Removal application decided",
+  "structure_removal.final_action_date#MODIFICATION": "Removal modification decided",
+  "structure_removal.received_date#INITIAL": "Removal application received",
+  "structure_removal.received_date#MODIFICATION": "Removal modification received",
+  "structure_removal.removal_date#INITIAL": "Structure removed as planned",
+  "structure_removal.removal_date#MODIFICATION": "Structure removed under modification",
+  "structure_removal.site_clearance_date#INITIAL": "Site cleared as planned",
+  "structure_removal.site_clearance_date#MODIFICATION": "Site cleared under modification",
+  "well_borehole.total_depth_date": "Well reached total depth",
+  "well_borehole.well_spud_date": "Well spudded"
+ },
+ "processes": {
+  "lease": {
+   "name": "Lease operations",
+   "purpose": "Lease activity including production, inspections, and noncompliance enforcement"
+  },
+  "pipeline_segment": {
+   "name": "Pipeline lifecycle",
+   "purpose": "Pipeline segments from approval and construction through testing to abandonment"
+  },
+  "plan_site": {
+   "name": "Plan review",
+   "purpose": "Exploration and development plan sites from submission to final action"
+  },
+  "platform_application": {
+   "name": "Platform permitting",
+   "purpose": "Platform applications from receipt through regulatory approval"
+  },
+  "platform_structure": {
+   "name": "Platform lifecycle",
+   "purpose": "Platform structures from installation through removal and site clearance"
+  },
+  "structure_removal": {
+   "name": "Structure decommissioning",
+   "purpose": "Removal applications, modifications, structure removal, and site clearance"
+  },
+  "well_borehole": {
+   "name": "Well drilling",
+   "purpose": "Well boreholes from spudding to reaching total depth"
+  }
+ }
+}

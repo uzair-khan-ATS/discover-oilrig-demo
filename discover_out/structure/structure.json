@@ -1,0 +1,3278 @@
+{
+  "version": 1,
+  "dialect": "postgresql",
+  "schema": null,
+  "default_schema": "public",
+  "tables": {
+    "incident_of_noncompliance": {
+      "rows": 6794,
+      "primary_key": [
+        "inc_record_id"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "inc_record_id": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 6794,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "id_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 229,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "inc_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 307,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "inc_enfrc_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6793,
+          "null_share": 0.0001,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6793,
+          "null_share": 0.0001,
+          "distinct": 79,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "mms_company_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 85,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "company_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 98,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "inc_issue_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6794,
+          "null_share": 0.0,
+          "distinct": 2362,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "insp_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 6644,
+          "null_share": 0.0221,
+          "distinct": 1862,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "inspection": {
+      "rows": 8497,
+      "primary_key": [
+        "inspection_record_id"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "inspection_record_id": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 8497,
+          "null_share": 0.0,
+          "distinct": 8497,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "insp_end_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 8491,
+          "null_share": 0.0007,
+          "distinct": 4306,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bus_asc_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 8497,
+          "null_share": 0.0,
+          "distinct": 100,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "id_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 8497,
+          "null_share": 0.0,
+          "distinct": 423,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "inccount": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 8497,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "mms_company_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 8497,
+          "null_share": 0.0,
+          "distinct": 103,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "lease": {
+      "rows": 272,
+      "primary_key": [
+        "lease_number"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 272,
+          "null_share": 0.0,
+          "distinct": 272,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "lease_status_cd": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 272,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "monthly_production": {
+      "rows": 14979,
+      "primary_key": [],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14978,
+          "null_share": 0.0001,
+          "distinct": 82,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "completion_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14969,
+          "null_share": 0.0007,
+          "distinct": 255,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "production_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 24,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "days_on_prod": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 32,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "product_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "monthly_oil_volume": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 2506,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "monthly_gas_volume": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 3214,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "monthly_water_volume": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 3071,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "api_well_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 592,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_status_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 10,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "area_block_bottom_area_bottom_block": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 81,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "operator_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "operator_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "field_name_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 47,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "injection_volume": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "production_interval_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 14979,
+          "null_share": 0.0,
+          "distinct": 16,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "first_production_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 10339,
+          "null_share": 0.3098,
+          "distinct": 353,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "unit_agreement_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3052,
+          "null_share": 0.7962,
+          "distinct": 17,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "unit_aloc_suffix": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3052,
+          "null_share": 0.7962,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "pipeline_segment": {
+      "rows": 520,
+      "primary_key": [
+        "segment_num"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "segment_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 520,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "seg_length": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 519,
+          "null_share": 0.0019,
+          "distinct": 399,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "orig_id_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 517,
+          "null_share": 0.0058,
+          "distinct": 175,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "orig_ar_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 517,
+          "null_share": 0.0058,
+          "distinct": 21,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "orig_blk_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 517,
+          "null_share": 0.0058,
+          "distinct": 153,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "orig_lse_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 508,
+          "null_share": 0.0231,
+          "distinct": 182,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dest_id_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 516,
+          "null_share": 0.0077,
+          "distinct": 151,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dest_ar_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 516,
+          "null_share": 0.0077,
+          "distinct": 21,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dest_blk_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 516,
+          "null_share": 0.0077,
+          "distinct": 161,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dest_lse_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 502,
+          "null_share": 0.0346,
+          "distinct": 183,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "aban_aprv_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 289,
+          "null_share": 0.4442,
+          "distinct": 174,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "aban_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 270,
+          "null_share": 0.4808,
+          "distinct": 179,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "approved_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 492,
+          "null_share": 0.0538,
+          "distinct": 302,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "auth_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bd_ppl_sdv_fl": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 1,
+          "null_share": 0.9981,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bur_dsgn_fl": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 364,
+          "null_share": 0.3,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cat_life_tm": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 466,
+          "null_share": 0.1038,
+          "distinct": 73,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dep_flag": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 0,
+          "null_share": 1.0,
+          "distinct": 0,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "ppl_const_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 103,
+          "null_share": 0.8019,
+          "distinct": 85,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "lk_detec_fl": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 52,
+          "null_share": 0.9,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "last_rev_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 488,
+          "null_share": 0.0615,
+          "distinct": 118,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "init_hs_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 430,
+          "null_share": 0.1731,
+          "distinct": 305,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "fed_st_lgth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 494,
+          "null_share": 0.05,
+          "distinct": 380,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "status_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 10,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "ppl_size_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 512,
+          "null_share": 0.0154,
+          "distinct": 19,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "row_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 198,
+          "null_share": 0.6192,
+          "distinct": 137,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "recv_maop_prss": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 269,
+          "null_share": 0.4827,
+          "distinct": 16,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "recv_seg_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 107,
+          "null_share": 0.7942,
+          "distinct": 97,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "prpsl_con_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 0,
+          "null_share": 1.0,
+          "distinct": 0,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "prod_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 27,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "sys_desig_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 0,
+          "null_share": 1.0,
+          "distinct": 0,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "row_permittee_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 197,
+          "null_share": 0.6212,
+          "distinct": 8,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "facil_operator": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 7,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "min_wtr_dpth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 486,
+          "null_share": 0.0654,
+          "distinct": 138,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "max_wtr_dpth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 481,
+          "null_share": 0.075,
+          "distinct": 163,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "prot_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 0,
+          "null_share": 1.0,
+          "distinct": 0,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "maop_prss": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 485,
+          "null_share": 0.0673,
+          "distinct": 123,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cathodic_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 284,
+          "null_share": 0.4538,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bidir_flag": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bd_ppl_fsv_fl": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 52,
+          "null_share": 0.9,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "aprv_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 520,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "aban_type": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 257,
+          "null_share": 0.5058,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "plan_site": {
+      "rows": 3038,
+      "primary_key": [
+        "plan_site_id"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "plan_site_id": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 3038,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "plan_ctrl_cd": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_ctrl_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 1024,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_site_type": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_site_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 675,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "site_cancel_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 841,
+          "null_share": 0.7232,
+          "distinct": 169,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_fnl_actn_cd": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3016,
+          "null_share": 0.0072,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_fnl_actn_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3014,
+          "null_share": 0.0079,
+          "distinct": 971,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_e_w_dist": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 1151,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_e_w_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_n_s_dist": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 1140,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_n_s_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_area_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 23,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_block_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 189,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_prot_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 36,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_lease_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 231,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_proj_zone": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3036,
+          "null_share": 0.0007,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_x_coord_loc": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3035,
+          "null_share": 0.001,
+          "distinct": 1491,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_y_coord_loc": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3037,
+          "null_share": 0.0003,
+          "distinct": 1470,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3035,
+          "null_share": 0.001,
+          "distinct": 1670,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3035,
+          "null_share": 0.001,
+          "distinct": 1685,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_lease_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2450,
+          "null_share": 0.1935,
+          "distinct": 293,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_area_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2450,
+          "null_share": 0.1935,
+          "distinct": 23,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_block_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2450,
+          "null_share": 0.1935,
+          "distinct": 226,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "water_depth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 396,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_type_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "plan_sub_recv_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3038,
+          "null_share": 0.0,
+          "distinct": 961,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "platform_application": {
+      "rows": 60,
+      "primary_key": [],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "application_received_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 59,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "platform_application_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 53,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bus_asc_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "mms_company_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "temporary_structure_flag": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3,
+          "null_share": 0.95,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "platform_expiration_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3,
+          "null_share": 0.95,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surface_lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59,
+          "null_share": 0.0167,
+          "distinct": 34,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "area_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 14,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "block_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 31,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 17,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surface_n_s_distance": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 41,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surface_n_s_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59,
+          "null_share": 0.0167,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surface_e_w_distance": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 40,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surface_e_w_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59,
+          "null_share": 0.0167,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "water_depth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 40,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "platform_approved_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 51,
+          "null_share": 0.15,
+          "distinct": 48,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "pvp_flag": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 60,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "platform_structure": {
+      "rows": 291,
+      "primary_key": [
+        "complex_id_num",
+        "structure_number"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "area_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 19,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "block_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 123,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "field_name_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 285,
+          "null_share": 0.0206,
+          "distinct": 90,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 86,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "struc_type_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 6,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bus_asc_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "complex_id_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 242,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "maj_struc_flag": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "install_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 166,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "removal_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 171,
+          "null_share": 0.4124,
+          "distinct": 149,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "district_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "heliport_flag": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 282,
+          "null_share": 0.0309,
+          "distinct": 141,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "water_depth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 129,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 285,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 286,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "nad_year_cd": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 289,
+          "null_share": 0.0069,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "proj_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 289,
+          "null_share": 0.0069,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "ptfrm_x_location": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 282,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "ptfrm_y_location": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 281,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_n_s_dist": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 266,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_n_s_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_e_w_dist": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 267,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_e_w_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "attended_8_hr_fl": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 284,
+          "null_share": 0.0241,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "manned_24_hr_fl": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 291,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "ste_clrnce_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 169,
+          "null_share": 0.4192,
+          "distinct": 139,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "structure_removal": {
+      "rows": 208,
+      "primary_key": [],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "bus_asc_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "mms_company_num": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "application_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 185,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "received_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 133,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "final_action_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 195,
+          "null_share": 0.0625,
+          "distinct": 143,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "removal_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 188,
+          "null_share": 0.0962,
+          "distinct": 145,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "site_clearance_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 187,
+          "null_share": 0.101,
+          "distinct": 136,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "submittal_type": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 207,
+          "null_share": 0.0048,
+          "distinct": 96,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "area_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 15,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "block_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 86,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 61,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "proposed_removal_date": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 93,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "proposed_removal_method": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 207,
+          "null_share": 0.0048,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "district_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "complex_id_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 157,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "structure_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "water_depth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 208,
+          "null_share": 0.0,
+          "distinct": 96,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "well_borehole": {
+      "rows": 2504,
+      "primary_key": [
+        "api_well_number"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "api_well_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 2504,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "well_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 332,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_name_suffix": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 22,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 246,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_area_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 22,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_block_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 197,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "company_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_spud_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2478,
+          "null_share": 0.0104,
+          "distinct": 2311,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bh_total_md": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2486,
+          "null_share": 0.0072,
+          "distinct": 2097,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_bore_tvd": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2485,
+          "null_share": 0.0076,
+          "distinct": 2172,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_td_ss": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2487,
+          "null_share": 0.0068,
+          "distinct": 2223,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "rkb_elevation": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2500,
+          "null_share": 0.0016,
+          "distinct": 140,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_bp_st_kickoff_md": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 838,
+          "null_share": 0.6653,
+          "distinct": 756,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "total_depth_date": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2478,
+          "null_share": 0.0104,
+          "distinct": 2317,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "borehole_stat_dt": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2494,
+          "null_share": 0.004,
+          "distinct": 2177,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "well_type_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "borehole_stat_cd": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 6,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "casing_cut_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2337,
+          "null_share": 0.0667,
+          "distinct": 7,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "water_depth": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2501,
+          "null_share": 0.0012,
+          "distinct": 273,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "undwtr_comp_stub": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_lease_number": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 223,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 1640,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "surf_longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 1637,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2486,
+          "null_share": 0.0072,
+          "distinct": 2483,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "botm_longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2486,
+          "null_share": 0.0072,
+          "distinct": 2483,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "region_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2504,
+          "null_share": 0.0,
+          "distinct": 1,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    }
+  },
+  "links": [
+    {
+      "child_table": "incident_of_noncompliance",
+      "child_columns": [
+        "mms_company_num"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "incident_of_noncompliance",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "inspection",
+      "child_columns": [
+        "mms_company_num"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "monthly_production",
+      "child_columns": [
+        "well_status_code"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "dest_blk_num"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9689,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "orig_blk_num"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9804,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "row_permittee_code"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "plan_site",
+      "child_columns": [
+        "botm_block_num"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9558,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "plan_site",
+      "child_columns": [
+        "surf_block_num"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9577,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_application",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_application",
+      "child_columns": [
+        "platform_application_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9593,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "district_code"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "proj_code"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9535,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "district_code"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "well_borehole",
+      "child_columns": [
+        "botm_block_number"
+      ],
+      "parent_table": "incident_of_noncompliance",
+      "parent_columns": [
+        "inc_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9645,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "incident_of_noncompliance",
+      "child_columns": [
+        "mms_company_num"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "incident_of_noncompliance",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "inspection",
+      "child_columns": [
+        "mms_company_num"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "monthly_production",
+      "child_columns": [
+        "well_status_code"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "dest_blk_num"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9689,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "orig_blk_num"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9804,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "row_permittee_code"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "plan_site",
+      "child_columns": [
+        "botm_block_num"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9558,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "plan_site",
+      "child_columns": [
+        "surf_block_num"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9577,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_application",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_application",
+      "child_columns": [
+        "platform_application_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9593,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "district_code"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "proj_code"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9535,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "district_code"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "well_borehole",
+      "child_columns": [
+        "botm_block_number"
+      ],
+      "parent_table": "inspection",
+      "parent_columns": [
+        "inspection_record_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9645,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "incident_of_noncompliance",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "monthly_production",
+      "child_columns": [
+        "well_status_code"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "strip_leading_zeros"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "dest_blk_num"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9689,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "pipeline_segment",
+      "child_columns": [
+        "orig_blk_num"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9804,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "plan_site",
+      "child_columns": [
+        "botm_block_num"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9558,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "plan_site",
+      "child_columns": [
+        "surf_block_num"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9577,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_application",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_application",
+      "child_columns": [
+        "platform_application_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9593,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "district_code"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "proj_code"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "platform_structure",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "block_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9535,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "district_code"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "structure_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 1.0,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "well_borehole",
+      "child_columns": [
+        "botm_block_number"
+      ],
+      "parent_table": "plan_site",
+      "parent_columns": [
+        "plan_site_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9645,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "incident_of_noncompliance",
+      "child_columns": [
+        "id_number",
+        "structure_number"
+      ],
+      "parent_table": "platform_structure",
+      "parent_columns": [
+        "complex_id_num",
+        "structure_number"
+      ],
+      "source": "discovered",
+      "evidence": "sql_composite_containment",
+      "coverage": 0.9962,
+      "transform": null,
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "structure_removal",
+      "child_columns": [
+        "complex_id_number",
+        "structure_number"
+      ],
+      "parent_table": "platform_structure",
+      "parent_columns": [
+        "complex_id_num",
+        "structure_number"
+      ],
+      "source": "discovered",
+      "evidence": "sql_composite_containment",
+      "coverage": 1.0,
+      "transform": null,
+      "status": "candidate",
+      "kept_by_pii": false
+    }
+  ],
+  "link_discovery": {
+    "mode": "fast"
+  },
+  "facts_engine": {
+    "stats": [],
+    "spark": [],
+    "sql": [
+      "incident_of_noncompliance",
+      "inspection",
+      "lease",
+      "monthly_production",
+      "pipeline_segment",
+      "plan_site",
+      "platform_application",
+      "platform_structure",
+      "structure_removal",
+      "well_borehole"
+    ]
+  },
+  "seconds": 0.996
+}
